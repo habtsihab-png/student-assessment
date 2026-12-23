@@ -14,6 +14,7 @@
       --secondary-container: #FDF0D5;
       --on-secondary-container: #472C00;
       --tertiary: #2D5F8A;
+      --tertiary-container: #D5E6F6;
       --bg: #F5F7F5;
       --surface: #FFFFFF;
       --surface-low: #F0F4F1;
@@ -33,17 +34,18 @@
       margin: 0; padding: 0; background: var(--bg); color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Ethiopic", Roboto, sans-serif;
     }
-    .app-shell { max-width: 760px; margin: 0 auto; min-height: 100vh; padding-bottom: 84px; }
+    .app-shell { max-width: 820px; margin: 0 auto; min-height: 100vh; padding-bottom: 86px; }
     header {
       position: sticky; top: 0; z-index: 20; background: var(--bg);
-      padding: 12px 16px 8px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px 8px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--outline);
     }
-    header h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    header h1 { margin: 0; font-size: 19px; font-weight: 800; color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .pill-btn {
       border: 1px solid var(--outline); background: var(--surface-low); color: var(--primary);
       font-weight: 700; font-size: 13px; border-radius: 10px; padding: 8px 12px; cursor: pointer;
+      min-height: 40px;
     }
     .icon-btn {
       border: none; background: transparent; color: var(--ink); font-size: 20px;
@@ -51,47 +53,50 @@
     }
     .section-bar {
       display: flex; align-items: center; gap: 8px; overflow-x: auto;
-      padding: 10px 16px; scrollbar-width: none;
+      padding: 10px 14px; scrollbar-width: none;
     }
     .section-bar::-webkit-scrollbar { display: none; }
     .grade-select {
       background: var(--secondary-container); color: var(--on-secondary-container);
       border: none; border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 13px;
+      width: auto;
     }
     .chip {
       border: 1px solid var(--outline); background: var(--surface); color: var(--ink);
-      border-radius: 10px; padding: 8px 14px; font-weight: 600; font-size: 13px;
+      border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 13px;
       white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .chip .count { opacity: .8; font-family: ui-monospace, monospace; font-size: 11px; }
-    main { padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .chip .count { opacity: .82; font-family: ui-monospace, monospace; font-size: 11px; }
+    main { padding: 8px 14px 24px; display: flex; flex-direction: column; gap: 14px; }
     .hero {
       background: linear-gradient(135deg, #0E5A4C, #2D5F8A);
-      color: #fff; border-radius: 22px; padding: 20px;
+      color: #fff; border-radius: 22px; padding: 18px;
     }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hero-badge {
       background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 99px;
-      font-size: 11px; font-weight: 600;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
     }
-    .hero-sec { font-size: 38px; font-weight: 800; line-height: 1.05; margin-top: 8px; }
-    .hero-meta { font-size: 13px; opacity: .9; margin-top: 4px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-sec { font-size: 36px; font-weight: 800; line-height: 1.05; margin-top: 8px; }
+    .hero-meta { font-size: 12.5px; opacity: .94; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .card {
       background: var(--surface); border: 1px solid var(--outline);
-      border-radius: var(--radius); padding: 16px;
+      border-radius: var(--radius); padding: 14px;
     }
     .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
-    .kpi-val { font-size: 24px; font-weight: 800; font-family: ui-monospace, monospace; margin: 4px 0; }
-    .kpi-sub { font-size: 12px; color: var(--ink-muted); }
+    .kpi-val { font-size: 23px; font-weight: 800; font-family: ui-monospace, monospace; margin: 4px 0; }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-muted); }
     .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .quick-tile {
-      border: none; border-radius: 14px; padding: 12px 6px; font-weight: 700;
+      border: none; border-radius: 14px; padding: 12px 4px; font-weight: 700;
       font-size: 11.5px; cursor: pointer; display: flex; flex-direction: column;
       align-items: center; gap: 5px;
     }
-    .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .donut-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .legend { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 10px; }
     .legend-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
@@ -100,29 +105,34 @@
     .bar-track { height: 9px; background: var(--surface-low); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; transition: width .35s ease; }
     .btn {
-      border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px;
-      border-radius: 12px; padding: 11px 16px; cursor: pointer; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px;
+      border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: 13.5px;
+      border-radius: 12px; padding: 11px 14px; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; min-height: 44px;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn.secondary { background: var(--surface-low); color: var(--ink); border: 1px solid var(--outline); }
     .btn.danger { background: var(--low); color: #fff; }
-    .btn.small { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+    .btn.amber { background: var(--secondary); color: #fff; }
+    .btn.blue { background: var(--tertiary); color: #fff; }
+    .btn.small { padding: 6px 10px; font-size: 12px; border-radius: 9px; min-height: 36px; }
     .btn-block { width: 100%; }
     input, select, textarea {
       width: 100%; border: 1px solid var(--outline); border-radius: 12px;
-      padding: 11px 12px; font-size: 14px; background: var(--surface); color: var(--ink);
+      padding: 10px 11px; font-size: 14px; background: var(--surface); color: var(--ink);
       font-family: inherit;
     }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
-    .field { margin-bottom: 12px; }
+    textarea { resize: vertical; min-height: 54px; }
+    .ca-sub-input { padding: 7px 4px; font-size: 12px; text-align: center; border-radius: 8px; font-family: ui-monospace, monospace; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .field { margin-bottom: 10px; }
     .student-row {
-      display: flex; align-items: center; gap: 12px; padding: 12px;
+      display: flex; align-items: center; gap: 10px; padding: 11px;
       background: var(--surface); border: 1px solid var(--outline); border-radius: 14px;
     }
     .avatar {
-      width: 42px; height: 42px; border-radius: 50%; background: var(--primary-container);
+      width: 40px; height: 40px; border-radius: 50%; background: var(--primary-container);
       color: var(--on-primary-container); display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; flex-shrink: 0;
+      font-weight: 800; font-size: 13px; flex-shrink: 0;
     }
     .band {
       display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700;
@@ -131,55 +141,109 @@
     .band.mid { background: var(--mid-bg); color: var(--mid); }
     .band.high { background: var(--high-bg); color: var(--high); }
     .band.none { background: var(--surface-low); color: var(--ink-muted); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
-      background: var(--primary); color: #fff; padding: 10px 6px; font-size: 12px;
-      text-align: center;
+      background: var(--primary); color: #fff; padding: 9px 5px; font-size: 11.5px;
+      text-align: center; white-space: nowrap;
     }
-    th:first-child { text-align: left; padding-left: 10px; border-radius: 12px 0 0 0; }
-    th:last-child { border-radius: 0 12px 0 0; }
-    td { padding: 10px 6px; border-bottom: 1px solid var(--outline); text-align: center; }
-    td:first-child { text-align: left; padding-left: 10px; font-weight: 600; }
+    th.name-col, td.name-col { text-align: left; padding-left: 10px; }
+    td { padding: 9px 5px; border-bottom: 1px solid var(--outline); text-align: center; }
     tr.score-row { cursor: pointer; background: var(--surface); }
     tr.score-row:nth-child(even) { background: #F9FBF9; }
     .mono { font-family: ui-monospace, monospace; font-weight: 600; }
+
+    /* Bottom Navigation (6 tabs cleanly fitted on 360px+) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
       border-top: 1px solid var(--outline); display: flex; justify-content: center; z-index: 30;
     }
-    .bottom-nav-inner { display: flex; width: 100%; max-width: 760px; }
+    .bottom-nav-inner { display: flex; width: 100%; max-width: 820px; }
     .nav-btn {
-      flex: 1; border: none; background: transparent; padding: 10px 4px 12px;
+      flex: 1; min-width: 0; border: none; background: transparent; padding: 8px 2px 10px;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 600; color: var(--ink-muted); cursor: pointer;
+      font-size: 10px; font-weight: 600; color: var(--ink-muted); cursor: pointer;
     }
     .nav-btn.active { color: var(--primary); font-weight: 800; }
-    .nav-btn span.ico {
-      font-size: 18px; padding: 2px 14px; border-radius: 99px;
-    }
+    .nav-btn span.ico { font-size: 17px; padding: 2px 10px; border-radius: 99px; }
     .nav-btn.active span.ico { background: var(--primary-container); }
+
+    /* AI Chat Bubbles */
+    .chat-list { display: flex; flex-direction: column; gap: 10px; min-height: 80px; }
+    .bubble {
+      padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.5;
+      white-space: pre-wrap; word-break: break-word; max-width: 92%;
+    }
+    .bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .bubble.ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--outline); border-bottom-left-radius: 4px; }
+    .bubble.err { align-self: flex-start; background: var(--low-bg); color: var(--low); border: 1px solid #f0c2be; }
+    .mic-btn {
+      width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--outline);
+      background: var(--surface-low); font-size: 20px; cursor: pointer; flex-shrink: 0;
+    }
+    .mic-btn.listening { background: var(--low); color: #fff; border-color: var(--low); animation: pulse 1.1s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .test-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 0; border-bottom: 1px dashed var(--outline); font-size: 12.5px;
+    }
+    .test-row:last-child { border-bottom: none; }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 20, 18, 0.5); z-index: 50;
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 20, 18, 0.52); z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal {
-      background: var(--surface); border-radius: 22px; padding: 20px; width: 100%;
-      max-width: 440px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 22px; padding: 18px; width: 100%;
+      max-width: 490px; max-height: 92vh; overflow-y: auto;
     }
-    .modal h2 { margin: 0 0 12px; font-size: 18px; }
+    .modal h2 { margin: 0 0 10px; font-size: 17px; }
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
       background: #141E1A; color: #fff; padding: 10px 16px; border-radius: 12px;
       font-size: 13px; font-weight: 600; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      max-width: 92vw; text-align: center;
     }
     .hidden { display: none !important; }
-    .muted { color: var(--ink-muted); font-size: 13px; }
+    .muted { color: var(--ink-muted); font-size: 12.5px; }
     .row { display: flex; gap: 8px; align-items: center; }
+    .wrap { flex-wrap: wrap; }
     .space-between { justify-content: space-between; }
-    .empty { text-align: center; padding: 28px 16px; }
+    .empty { text-align: center; padding: 26px 14px; }
     pre.payload {
       background: var(--surface-low); border-radius: 10px; padding: 10px;
       font-size: 11px; overflow-x: auto; white-space: pre-wrap; margin: 8px 0 0;
+    }
+    .warn-box {
+      background: var(--mid-bg); color: var(--on-secondary-container); border: 1px solid #ecc97b;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
+    }
+
+    /* Official Mark List Print Preview & Print Stylesheet */
+    #printSheet { display: none; }
+    .marklist-paper {
+      background: #fff; color: #000; padding: 14px; font-family: Arial, "Noto Sans Ethiopic", sans-serif;
+    }
+    .marklist-paper h2 { margin: 0; font-size: 14px; text-align: center; letter-spacing: 0.2px; }
+    .marklist-paper h3 { margin: 2px 0 8px; font-size: 12px; text-align: center; }
+    .ml-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+    .ml-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 6px; }
+    .ml-table th, .ml-table td {
+      border: 1px solid #222; padding: 3px 2px; text-align: center; background: #fff; color: #000;
+    }
+    .ml-table th { font-weight: bold; font-size: 9px; }
+    .ml-table td.left { text-align: left; padding-left: 5px; white-space: nowrap; }
+    .ml-sign { margin-top: 16px; font-size: 10.5px; line-height: 2.1; }
+    .ml-line { display: inline-block; border-bottom: 1px solid #000; min-width: 105px; height: 12px; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #fff !important; }
+      .app-shell, .bottom-nav, #modalRoot, #toast { display: none !important; }
+      #printSheet { display: block !important; }
+      .marklist-paper { padding: 0; }
+      .ml-table th, .ml-table td { border: 1px solid #000 !important; }
     }
   </style>
 </head>
@@ -189,7 +253,7 @@
       <h1 id="headerTitle">Student Assessment</h1>
       <div class="header-actions">
         <button class="pill-btn" id="langToggleBtn" onclick="toggleLanguage()">አማ</button>
-        <button class="icon-btn" title="Settings" onclick="openSettings()">⚙️</button>
+        <button class="icon-btn" title="Settings" onclick="switchTab('settings')">⚙️</button>
       </div>
     </header>
 
@@ -197,12 +261,15 @@
     <main id="mainContent"></main>
   </div>
 
+  <div id="printSheet"></div>
+
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')"><span class="ico">📊</span><span id="navOverview">Overview</span></button>
       <button class="nav-btn" data-tab="students" onclick="switchTab('students')"><span class="ico">👥</span><span id="navStudents">Students</span></button>
       <button class="nav-btn" data-tab="scores" onclick="switchTab('scores')"><span class="ico">📝</span><span id="navScores">Scores</span></button>
       <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')"><span class="ico">📄</span><span id="navReports">Reports</span></button>
+      <button class="nav-btn" data-tab="ai" onclick="switchTab('ai')"><span class="ico">✨</span><span id="navAi">AI</span></button>
       <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span id="navSettings">Settings</span></button>
     </div>
   </nav>
@@ -210,32 +277,83 @@
   <div id="modalRoot"></div>
   <div id="toast" class="toast hidden"></div>
 
+  <script src="./core.js?v=2"></script>
+  <script src="./ooxml.js?v=2"></script>
+  <script src="./ai.js?v=2"></script>
   <script>
-    const STORAGE_KEY = "student_assessment_web_v1";
+    const Core = window.AssessmentCore;
+    const OOXML = window.AssessmentOOXML;
+    const AI = window.AssessmentAI;
+    const CA_SUB_COUNT = Core.CA_SUB_COUNT;
 
     const I18N = {
       en: {
         appTitle: "Student Assessment",
-        navOverview: "Overview", navStudents: "Students", navScores: "Scores", navReports: "Reports", navSettings: "Settings",
-        offlineReady: "Offline Local Storage",
+        navOverview: "Overview", navStudents: "Students", navScores: "Scores", navReports: "Reports", navAi: "AI", navSettings: "Settings",
+        offlineReady: "Offline Ready",
+        online: "Online", offline: "Offline",
         enrolled: "Students", assessed: "Assessed", average: "Average", highest: "Highest", lowest: "Lowest", passRate: "Pass Rate",
+        maleCount: "Male", femaleCount: "Female",
         perfDist: "Performance Distribution", below50: "Below 50%", midBand: "50–74.99%", above75: "75% or above", pending: "Pending",
         compAvg: "Component Averages", compareSec: "Section Comparison",
-        quickAdd: "Add", quickMarks: "Marks", quickReport: "Export", quickSample: "Demo",
-        addStudent: "Add Student", editStudent: "Edit Student", fullName: "Full Name", code: "Student ID (optional)",
-        gender: "Gender", male: "Male", female: "Female", unspecified: "—", save: "Save", cancel: "Cancel", del: "Delete",
+        quickAdd: "Add", quickMarks: "Marks", quickReport: "Mark List", quickAi: "AI Coach",
+        addStudent: "Add Student", editStudent: "Edit Student", fullName: "Student Name", code: "Roll / ID (optional)",
+        age: "Age (optional)", sex: "Sex", male: "M", female: "F", unspecified: "—", remark: "Remark",
+        save: "Save", cancel: "Cancel", del: "Delete",
         search: "Search name or ID…", emptyTitle: "No students in this section yet",
-        emptySub: "Add students manually, import a CSV file, or load optional sample data.",
+        emptySub: "Add students manually, import .xlsx / .docx / .csv, or load optional sample data.",
         loadDemo: "Load Sample Class Data",
-        scoreHint: "Tap any student row to enter CA, Midterm, and Final marks.",
+        scoreHint: "Tap any student to enter CA (or 10 CA sub-items), Mid, Final, and Remark.",
         ca: "CA", mid: "Mid", final: "Final", total: "Total", rank: "Rank",
-        exportCsv: "Export CSV (.csv)", exportExcel: "Export Excel (.xls)", exportWord: "Export Word (.doc)",
-        importCsv: "Import CSV (.csv)", replaceExisting: "Replace existing students in section",
+        caSubsTitle: "Types of Continuous Assessment (10 Sub-Columns — auto-sums into Total Cont.)",
+        printMarkList: "Print / Save Official Mark List (PDF)",
+        previewMarkList: "Preview Official Mark List Format",
+        exportXlsxOne: "Export Real Excel (.xlsx) — This Section",
+        exportXlsxAll: "Export All Sections Workbook (.xlsx)",
+        exportDocx: "Export Real Word (.docx) — Official Mark List",
+        exportCsv: "Export CSV (.csv)",
+        importTitle: "Import Roster & Marks (.xlsx, .docx, .csv)",
+        importHint: "Reads real Excel (.xlsx), Word (.docx), and CSV (.csv) files in Amharic & English. Supports: NO., STUDENTS' NAME, AGE, SEX, TOTAL CONT, MID, FINAL, REMARK.",
+        replaceExisting: "Replace existing students in section",
         backupTitle: "Backup & Restore (All Local Data)", backupBtn: "Backup All Data (.json)", restoreBtn: "Restore Backup (.json)",
-        anonTitle: "Anonymous Class Stats (No Names)",
-        anonNote: "Copy this privacy-safe anonymous summary to ask Gemini/AI without ever sharing student names.",
+        anonTitle: "Anonymous Class Stats (Zero Names)",
+        anonNote: "Only aggregate class figures are ever sent to Gemini AI. Names, IDs, ages, and remarks are stripped before leaving your phone.",
         copySummary: "Copy Anonymous Summary",
-        schoolProfile: "School Profile", schoolName: "School Name", year: "Academic Year", subject: "Subject",
+        viewPayload: "View Exact Data Sent to AI",
+        aiTitle: "Gemini AI Assessment Coach",
+        aiOnlineNote: "Online-only AI • Assessment & marks work 100% offline",
+        aiSetupTitle: "Connect Gemini AI (Private to Your Phone)",
+        aiSetupBody: "Because this website is public on GitHub, no API key is stored in the code. Enter your own Gemini API key (saved ONLY in this browser) or your Firebase Proxy / Cloud Function URL in Settings.",
+        aiOpenSettings: "Open AI Settings",
+        aiAskPlaceholder: "Ask in Amharic or English… (no student names)",
+        aiSend: "Send", aiClear: "Clear",
+        aiSpeak: "Listen", aiStop: "Stop",
+        aiListening: "Listening… speak now",
+        aiNoSpeech: "Voice recognition is not supported on this browser. Try Chrome.",
+        aiOfflineErr: "You are offline. Assessment works offline, while Gemini AI needs internet.",
+        aiLeakTitle: "Privacy Alert: Possible student name/ID detected",
+        aiLeakBtn: "Redact & Send",
+        aiPrompts: [
+          "Summarize this section's overall performance and pass rate.",
+          "Give 3 practical tips to support students scoring below 50%.",
+          "Compare CA, Midterm, and Final averages and spot gaps.",
+          "Suggest a focused revision plan for next week."
+        ],
+        aiSettingsTitle: "Gemini AI Connection (Local Browser Only)",
+        aiModeLabel: "Connection Mode",
+        aiModeKey: "Gemini API Key (stored only in this browser)",
+        aiModeProxy: "Firebase Proxy / Cloud Function URL",
+        aiKeyLabel: "Your Gemini API Key (never uploaded to GitHub)",
+        aiKeyClear: "Clear Key",
+        aiModelLabel: "Gemini Model (with auto failover to 3.5-flash-lite)",
+        aiProxyLabel: "Proxy / Firebase Function HTTPS URL",
+        testsTitle: "Automated Self-Tests (10 Checks)",
+        testsRunBtn: "Run All 10 Tests",
+        testsDesc: "Verifies calculations, section isolation, weights, strict AI anonymization, name-leak redaction, CSV, real .xlsx ZIP, and real .docx ZIP round-trips right on your device.",
+        schoolProfile: "Official Mark List Header & Signatures",
+        schoolName: "School Name & Campus", year: "Academic Year", semester: "Semester",
+        reportTitle: "Mark List Title", subject: "Subject",
+        teacherName: "Teacher's Name", deptHeadName: "Dept. Head Name", directorName: "Director's Name",
         weightsTitle: "Assessment Weights", saveWeights: "Save Weights",
         gradesTitle: "Grades & Sections", addGrade: "Add Grade", addSection: "Add Section",
         langLabel: "Language / ቋንቋ",
@@ -246,26 +364,71 @@
       },
       am: {
         appTitle: "የተማሪዎች ምዘና",
-        navOverview: "አጠቃላይ", navStudents: "ተማሪዎች", navScores: "ውጤት", navReports: "ሪፖርት", navSettings: "ቅንብሮች",
+        navOverview: "አጠቃላይ", navStudents: "ተማሪዎች", navScores: "ውጤት", navReports: "ሪፖርት", navAi: "AI", navSettings: "ቅንብር",
         offlineReady: "ያለ ኢንተርኔት ዝግጁ",
+        online: "በመስመር ላይ", offline: "ያለ ኢንተርኔት",
         enrolled: "ተማሪዎች", assessed: "የተመዘኑ", average: "አማካይ", highest: "ከፍተኛ", lowest: "ዝቅተኛ", passRate: "የማለፊያ ምጣኔ",
+        maleCount: "ወንድ", femaleCount: "ሴት",
         perfDist: "የአፈጻጸም ክፍፍል", below50: "ከ50% በታች", midBand: "50–74.99%", above75: "75% እና በላይ", pending: "ያልተሞላ",
         compAvg: "የምዘና ክፍሎች አማካይ", compareSec: "የምድቦች ንጽጽር",
-        quickAdd: "ተማሪ", quickMarks: "ውጤት", quickReport: "ሪፖርት", quickSample: "ናሙና",
-        addStudent: "ተማሪ ጨምር", editStudent: "ተማሪ አርትዕ", fullName: "ሙሉ ስም", code: "መታወቂያ (አማራጭ)",
-        gender: "ጾታ", male: "ወንድ", female: "ሴት", unspecified: "—", save: "አስቀምጥ", cancel: "ሰርዝ", del: "አጥፋ",
+        quickAdd: "ተማሪ", quickMarks: "ውጤት", quickReport: "ማርክ ሊስት", quickAi: "AI ረዳት",
+        addStudent: "ተማሪ ጨምር", editStudent: "ተማሪ አርትዕ", fullName: "የተማሪ ስም", code: "ተራ ቁ. / መታወቂያ (አማራጭ)",
+        age: "እድሜ (አማራጭ)", sex: "ጾታ", male: "ወ", female: "ሴ", unspecified: "—", remark: "አስተያየት (Remark)",
+        save: "አስቀምጥ", cancel: "ሰርዝ", del: "አጥፋ",
         search: "ስም ወይም መታወቂያ ፈልግ…", emptyTitle: "በዚህ ምድብ ውስጥ ተማሪ የለም",
-        emptySub: "ተማሪዎችን በእጅ ይጨምሩ፣ ከCSV ያስገቡ ወይም ናሙና መረጃ ይጫኑ።",
+        emptySub: "ተማሪዎችን በእጅ ይጨምሩ፣ ከ .xlsx / .docx / .csv ያስገቡ ወይም ናሙና ይጫኑ።",
         loadDemo: "ናሙና የክፍል መረጃ ጫን",
-        scoreHint: "የCA፣ Midterm እና Final ውጤት ለመሙላት ተማሪውን ይንኩ።",
+        scoreHint: "CA (ወይም 10 ተከታታይ ንዑስ ውጤቶች)፣ Mid፣ Final እና Remark ለመሙላት ተማሪውን ይንኩ።",
         ca: "ተከታታይ", mid: "መካከለኛ", final: "ማጠቃለያ", total: "ድምር", rank: "ደረጃ",
-        exportCsv: "CSV አውጣ (.csv)", exportExcel: "Excel አውጣ (.xls)", exportWord: "Word አውጣ (.doc)",
-        importCsv: "CSV አስገባ (.csv)", replaceExisting: "በዚህ ምድብ ያሉትን ተማሪዎች ተካ",
+        caSubsTitle: "የተከታታይ ምዘና ንዑስ ውጤቶች (10 ዓምዶች — ራስ-ሰር ይደመራሉ)",
+        printMarkList: "ኦፊሴላዊ ማርክ ሊስት አትም / PDF",
+        previewMarkList: "የማርክ ሊስት ቅርጹን እይ",
+        exportXlsxOne: "እውነተኛ Excel አውጣ (.xlsx) — ይህ ምድብ",
+        exportXlsxAll: "ሁሉንም ምድቦች በአንድ Excel (.xlsx)",
+        exportDocx: "እውነተኛ Word አውጣ (.docx) — ማርክ ሊስት",
+        exportCsv: "CSV አውጣ (.csv)",
+        importTitle: "ተማሪዎችን እና ውጤት አስገባ (.xlsx, .docx, .csv)",
+        importHint: "እውነተኛ Excel (.xlsx)፣ Word (.docx) እና CSV (.csv) በአማርኛና እንግሊዝኛ ይቀበላል።",
+        replaceExisting: "በዚህ ምድብ ያሉትን ተማሪዎች ተካ",
         backupTitle: "ምትኬ እና መመለስ (ሁሉም መረጃ)", backupBtn: "ሙሉ ምትኬ አውጣ (.json)", restoreBtn: "ምትኬ መልስ (.json)",
-        anonTitle: "ስም-አልባ የክፍል ስታቲስቲክስ",
-        anonNote: "የተማሪዎች ስም ሳይካተት ይህን ስም-አልባ መረጃ ለAI ትንተና ኮፒ ማድረግ ይችላሉ።",
+        anonTitle: "ስም-አልባ የክፍል ስታቲስቲክስ (ስም የለም)",
+        anonNote: "ወደ Gemini AI የሚላከው የክፍሉ ስታቲስቲክስ ብቻ ነው። ስም፣ መታወቂያ፣ እድሜ እና አስተያየት በስልክዎ ላይ ይቀራሉ።",
         copySummary: "ስም-አልባ ማጠቃለያ ኮፒ",
-        schoolProfile: "የትምህርት ቤት መረጃ", schoolName: "የትምህርት ቤት ስም", year: "ዓመተ ትምህርት", subject: "ትምህርት",
+        viewPayload: "ወደ AI የሚላከውን ትክክለኛ መረጃ እይ",
+        aiTitle: "Gemini AI የምዘና ረዳት",
+        aiOnlineNote: "AI ኢንተርኔት ይፈልጋል • ምዘናና ውጤት ያለ ኢንተርኔት ይሰራሉ",
+        aiSetupTitle: "Gemini AI ያገናኙ (በስልክዎ ብቻ የሚቀመጥ)",
+        aiSetupBody: "ይህ ዌብሳይት GitHub ላይ Public ስለሆነ ምንም API Key ኮድ ውስጥ አልተቀመጠም። የራስዎን Gemini API Key (በዚህ ብራውዘር ብቻ የሚቀመጥ) ወይም የFirebase Proxy URL ቅንብር ውስጥ ያስገቡ።",
+        aiOpenSettings: "AI ቅንብር ክፈት",
+        aiAskPlaceholder: "በአማርኛ ወይም እንግሊዝኛ ይጠይቁ… (የተማሪ ስም አይጻፉ)",
+        aiSend: "ላክ", aiClear: "አጽዳ",
+        aiSpeak: "አዳምጥ", aiStop: "አቁም",
+        aiListening: "በማዳመጥ ላይ… አሁን ይናገሩ",
+        aiNoSpeech: "ይህ ብራውዘር የድምፅ መቀበያን አይደግፍም። Chrome ይጠቀሙ።",
+        aiOfflineErr: "ኢንተርኔት የለም። ምዘና ያለ ኢንተርኔት ይሰራል፤ Gemini AI ግን ኢንተርኔት ይፈልጋል።",
+        aiLeakTitle: "የግላዊነት ማስጠንቀቂያ፡ የተማሪ ስም/መታወቂያ ተገኝቷል",
+        aiLeakBtn: "ስሙን ደብቅና ላክ",
+        aiPrompts: [
+          "የዚህን ምድብ አጠቃላይ አፈጻጸምና የማለፊያ ምጣኔ ተንትን።",
+          "ከ50% በታች ያመጡ ተማሪዎችን ለመርዳት 3 ተግባራዊ ሃሳቦችን ስጠኝ።",
+          "የተከታታይ፣ የMid እና የFinal አማካዮችን አወዳድር።",
+          "ለሚቀጥለው ሳምንት የማጠናከሪያ ትምህርት እቅድ አውጣልኝ።"
+        ],
+        aiSettingsTitle: "የGemini AI ግንኙነት (በብራውዘርዎ ብቻ)",
+        aiModeLabel: "የግንኙነት ዘዴ",
+        aiModeKey: "Gemini API Key (በዚህ ስልክ ብራውዘር ብቻ)",
+        aiModeProxy: "Firebase Proxy / Cloud Function URL",
+        aiKeyLabel: "የእርስዎ Gemini API Key (ወደ GitHub አይላክም)",
+        aiKeyClear: "Key አጥፋ",
+        aiModelLabel: "Gemini ሞዴል (ችግር ካለ ወደ 3.5-flash-lite ይቀየራል)",
+        aiProxyLabel: "Proxy / Firebase Function HTTPS URL",
+        testsTitle: "ራስ-ሰር ሙከራዎች (10 ፈተናዎች)",
+        testsRunBtn: "ሁሉንም 10 ሙከራዎች አሂድ",
+        testsDesc: "ስሌት፣ የምድብ መለያየት፣ ክብደት፣ ስም-አልባ AI፣ የስም መደበቂያ፣ CSV፣ እውነተኛ .xlsx እና .docx ፋይሎችን በስልክዎ ላይ ያረጋግጣል።",
+        schoolProfile: "የማርክ ሊስት ራስጌ እና ፊርማዎች",
+        schoolName: "የትምህርት ቤት ስም እና ካምፓስ", year: "ዓመተ ትምህርት", semester: "ሴሚስተር",
+        reportTitle: "የማርክ ሊስት ርዕስ", subject: "ትምህርት",
+        teacherName: "የመምህር ስም", deptHeadName: "የትምህርት ክፍል ኃላፊ", directorName: "የዳይሬክተር ስም",
         weightsTitle: "የምዘና ክብደቶች", saveWeights: "ክብደቶችን አስቀምጥ",
         gradesTitle: "ክፍሎች እና ምድቦች", addGrade: "ክፍል ጨምር", addSection: "ምድብ ጨምር",
         langLabel: "ቋንቋ / Language",
@@ -276,133 +439,56 @@
       }
     };
 
-    function defaultState() {
-      return {
-        settings: {
-          schoolName: "",
-          academicYear: "2026 / 2018 E.C.",
-          subject: "",
-          lang: "en",
-          caWeight: 25,
-          midtermWeight: 10,
-          finalWeight: 15,
-          activeGradeId: 1,
-          activeSectionId: 1
-        },
-        grades: [{ id: 1, name: "Grade 6" }],
-        sections: [
-          { id: 1, gradeId: 1, name: "6A" },
-          { id: 2, gradeId: 1, name: "6B" },
-          { id: 3, gradeId: 1, name: "6C" }
-        ],
-        students: [],
-        marks: {}, // studentId -> { ca, mid, fin }
-        nextId: 10
-      };
-    }
-
     let state = loadState();
     let currentTab = "overview";
     let searchQuery = "";
     let replaceOnImport = false;
+    let aiMessages = [];
+    let aiDraft = "";
+    let aiBusy = false;
+    let aiListening = false;
+    let aiRecognizer = null;
+    let aiSpeakingIdx = -1;
+    let aiPayloadOpen = false;
+    let aiPendingLeak = null; // { question, leaks }
+    let testResults = null;
+    let showApiKey = false;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
+        const raw = localStorage.getItem(Core.STORAGE_KEY);
+        if (!raw) return Core.defaultState();
         const parsed = JSON.parse(raw);
-        if (!parsed.grades?.length || !parsed.sections?.length) return defaultState();
+        if (!parsed.grades?.length || !parsed.sections?.length) return Core.defaultState();
+        parsed.settings = Object.assign(Core.defaultState().settings, parsed.settings || {});
         return parsed;
       } catch {
-        return defaultState();
+        return Core.defaultState();
       }
     }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function saveState() { localStorage.setItem(Core.STORAGE_KEY, JSON.stringify(state)); }
     function t() { return I18N[state.settings.lang === "am" ? "am" : "en"]; }
-    function fmt(n) { return Number.isInteger(n) ? String(n) : Number(n).toFixed(2).replace(/\.?0+$/, ""); }
-    function fmtPct(n) { return Number(n).toFixed(1); }
-    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c])); }
-    function totalWeight() { return state.settings.caWeight + state.settings.midtermWeight + state.settings.finalWeight; }
+    function fmt(n) { return Core.fmt(n); }
+    function fmtPct(n) { return Core.fmtPct(n); }
+    function esc(s) { return Core.esc(s); }
+    function totalWeight() { return Core.totalWeight(state.settings); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
-    }
-
-    function computeRows(sectionId) {
-      const tw = totalWeight();
-      const list = state.students
-        .filter(s => s.sectionId === sectionId)
-        .sort((a, b) => a.fullName.localeCompare(b.fullName))
-        .map(s => {
-          const m = state.marks[s.id] || {};
-          const ca = m.ca ?? null, mid = m.mid ?? null, fin = m.fin ?? null;
-          const hasAny = ca !== null || mid !== null || fin !== null;
-          const total = (ca ?? 0) + (mid ?? 0) + (fin ?? 0);
-          const pct = hasAny && tw > 0 ? (total / tw) * 100 : 0;
-          const band = !hasAny ? "none" : pct < 50 ? "low" : pct < 75 ? "mid" : "high";
-          return { student: s, ca, mid, fin, hasAny, total, pct, band, rank: null };
-        });
-      const assessed = list.filter(r => r.hasAny).sort((a, b) => b.total - a.total);
-      assessed.forEach((r, idx) => {
-        if (idx > 0 && Math.abs(assessed[idx - 1].total - r.total) < 1e-9) r.rank = assessed[idx - 1].rank;
-        else r.rank = idx + 1;
-      });
-      return list;
-    }
-
-    function computeStats(sectionId) {
-      const sec = state.sections.find(s => s.id === sectionId) || state.sections[0];
-      const grade = state.grades.find(g => g.id === sec.gradeId) || state.grades[0];
-      const rows = computeRows(sec.id);
-      const assessed = rows.filter(r => r.hasAny);
-      const n = assessed.length;
-      const avgTotal = n ? assessed.reduce((a, r) => a + r.total, 0) / n : 0;
-      const avgPct = n ? assessed.reduce((a, r) => a + r.pct, 0) / n : 0;
-      const high = n ? Math.max(...assessed.map(r => r.total)) : 0;
-      const low = n ? Math.min(...assessed.map(r => r.total)) : 0;
-      const caVals = assessed.filter(r => r.ca !== null).map(r => r.ca);
-      const midVals = assessed.filter(r => r.mid !== null).map(r => r.mid);
-      const finVals = assessed.filter(r => r.fin !== null).map(r => r.fin);
-      const below50 = assessed.filter(r => r.band === "low").length;
-      const midBand = assessed.filter(r => r.band === "mid").length;
-      const above75 = assessed.filter(r => r.band === "high").length;
-      return {
-        sec, grade, rows, totalStudents: rows.length, assessed: n,
-        avgTotal, avgPct, high, low,
-        avgCa: caVals.length ? caVals.reduce((a, b) => a + b, 0) / caVals.length : 0,
-        avgMid: midVals.length ? midVals.reduce((a, b) => a + b, 0) / midVals.length : 0,
-        avgFin: finVals.length ? finVals.reduce((a, b) => a + b, 0) / finVals.length : 0,
-        below50, midBand, above75,
-        passRate: n ? ((midBand + above75) / n) * 100 : 0
-      };
-    }
-
-    function anonSummary(st) {
-      const tw = totalWeight();
-      return [
-        "=== ANONYMOUS CLASS STATISTICS (NO PERSONAL DATA) ===",
-        `Grade / Section: ${st.grade.name} - ${st.sec.name}`,
-        `Academic Year: ${state.settings.academicYear}`,
-        `Subject: ${state.settings.subject || "General"}`,
-        `Weights: CA=${state.settings.caWeight}, Midterm=${state.settings.midtermWeight}, Final=${state.settings.finalWeight}, Total=${tw}`,
-        `Enrolled: ${st.totalStudents} | Assessed: ${st.assessed}`,
-        st.assessed ? `Average: ${fmt(st.avgTotal)}/${tw} (${fmtPct(st.avgPct)}%)` : "No scores yet",
-        st.assessed ? `Highest: ${fmt(st.high)} | Lowest: ${fmt(st.low)}` : "",
-        st.assessed ? `Bands: <50%: ${st.below50}, 50-74.99%: ${st.midBand}, >=75%: ${st.above75}` : "",
-        "=== END ==="
-      ].filter(Boolean).join("\n");
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
     function toggleLanguage() {
       state.settings.lang = state.settings.lang === "am" ? "en" : "am";
       saveState(); render();
     }
-    function switchTab(tab) { currentTab = tab; render(); }
-    function openSettings() { currentTab = "settings"; render(); }
+    function switchTab(tab) {
+      AI.stopSpeaking(); aiSpeakingIdx = -1;
+      currentTab = tab; render();
+    }
     function selectGrade(id) {
       const gid = Number(id);
       state.settings.activeGradeId = gid;
@@ -412,6 +498,9 @@
     }
     function selectSection(id) { state.settings.activeSectionId = Number(id); saveState(); render(); }
 
+    window.addEventListener("online", () => { if (currentTab === "ai") render(); });
+    window.addEventListener("offline", () => { if (currentTab === "ai") render(); });
+
     function render() {
       const tr = t();
       document.getElementById("headerTitle").textContent = tr.appTitle;
@@ -420,6 +509,7 @@
       document.getElementById("navStudents").textContent = tr.navStudents;
       document.getElementById("navScores").textContent = tr.navScores;
       document.getElementById("navReports").textContent = tr.navReports;
+      document.getElementById("navAi").textContent = tr.navAi;
       document.getElementById("navSettings").textContent = tr.navSettings;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
 
@@ -440,32 +530,28 @@
         <button class="chip" onclick="switchTab('settings')">+</button>
       `;
 
-      const stats = computeStats(activeSection.id);
+      const stats = Core.computeStats(state, activeSection.id);
       const main = document.getElementById("mainContent");
       if (currentTab === "overview") main.innerHTML = renderOverview(stats);
       else if (currentTab === "students") main.innerHTML = renderStudents(stats);
       else if (currentTab === "scores") main.innerHTML = renderScores(stats);
       else if (currentTab === "reports") main.innerHTML = renderReports(stats);
+      else if (currentTab === "ai") main.innerHTML = renderAi(stats);
       else main.innerHTML = renderSettings();
     }
 
     function donutSvg(st) {
-      const n = st.assessed;
-      const C = 2 * Math.PI * 46;
-      const pHigh = n ? st.above75 / n : 0;
-      const pMid = n ? st.midBand / n : 0;
-      const pLow = n ? st.below50 / n : 0;
+      const n = st.assessed, C = 2 * Math.PI * 46;
       let offset = 0;
       const seg = (p, color) => {
         if (p <= 0) return "";
         const len = p * C;
         const s = `<circle cx="60" cy="60" r="46" fill="none" stroke="${color}" stroke-width="16" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"/>`;
-        offset += len;
-        return s;
+        offset += len; return s;
       };
-      return `<svg width="120" height="120" viewBox="0 0 120 120">
+      return `<svg width="118" height="118" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="46" fill="none" stroke="#E8EEEA" stroke-width="16"/>
-        ${seg(pHigh, "#0E7C5B")}${seg(pMid, "#C48212")}${seg(pLow, "#C63F37")}
+        ${seg(n ? st.above75 / n : 0, "#0E7C5B")}${seg(n ? st.midBand / n : 0, "#C48212")}${seg(n ? st.below50 / n : 0, "#C63F37")}
         <text x="60" y="58" text-anchor="middle" font-size="18" font-weight="800" fill="#141E1A" font-family="ui-monospace, monospace">${n ? fmtPct(st.avgPct) + "%" : "—"}</text>
         <text x="60" y="75" text-anchor="middle" font-size="10" fill="#475750">${esc(t().average)}</text>
       </svg>`;
@@ -476,12 +562,12 @@
       return `
         <div class="hero">
           <div class="hero-top">
-            <span style="font-weight:700">${esc(state.settings.schoolName || tr.appTitle)}</span>
+            <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(state.settings.schoolName || tr.appTitle)}</span>
             <span class="hero-badge">✓ ${esc(tr.offlineReady)}</span>
           </div>
           <div class="hero-sec">${esc(st.sec.name)}</div>
-          <div class="hero-meta">${esc(st.grade.name)} • ${esc(state.settings.subject || tr.subject)} • ${esc(state.settings.academicYear)}</div>
-          <div class="hero-meta mono">${tr.ca} ${state.settings.caWeight} / ${tr.mid} ${state.settings.midtermWeight} / ${tr.final} ${state.settings.finalWeight} = ${tw}</div>
+          <div class="hero-meta">${esc(st.grade.name)} • ${esc(state.settings.subject || tr.subject)} • ${esc(state.settings.semester)}</div>
+          <div class="hero-meta mono">${tr.maleCount}: ${st.maleCount} • ${tr.femaleCount}: ${st.femaleCount} • ${tr.ca} ${state.settings.caWeight} / ${tr.mid} ${state.settings.midtermWeight} / ${tr.final} ${state.settings.finalWeight} = ${tw}</div>
         </div>
         <div class="grid-2">
           <div class="card"><div class="kpi-label">${tr.enrolled}</div><div class="kpi-val">${st.totalStudents}</div><div class="kpi-sub">${tr.assessed}: ${st.assessed}</div></div>
@@ -492,8 +578,8 @@
         <div class="quick-row">
           <button class="quick-tile" style="background:var(--primary-container);color:var(--on-primary-container)" onclick="openStudentModal()"><span>➕</span><span>${tr.quickAdd}</span></button>
           <button class="quick-tile" style="background:var(--secondary-container);color:var(--on-secondary-container)" onclick="switchTab('scores')"><span>📝</span><span>${tr.quickMarks}</span></button>
-          <button class="quick-tile" style="background:#D5E6F6;color:#0D2E49" onclick="switchTab('reports')"><span>📄</span><span>${tr.quickReport}</span></button>
-          <button class="quick-tile" style="background:var(--high-bg);color:var(--high)" onclick="loadDemoData()"><span>📊</span><span>${tr.quickSample}</span></button>
+          <button class="quick-tile" style="background:var(--tertiary-container);color:#0D2E49" onclick="switchTab('reports')"><span>📄</span><span>${tr.quickReport}</span></button>
+          <button class="quick-tile" style="background:var(--high-bg);color:var(--high)" onclick="switchTab('ai')"><span>✨</span><span>${tr.quickAi}</span></button>
         </div>
         ${st.totalStudents === 0 ? emptyCard() : `
           <div class="card">
@@ -504,9 +590,9 @@
             <div class="donut-wrap">
               ${donutSvg(st)}
               <div class="legend">
-                <div class="legend-row"><span><span class="dot" style="background:var(--high)"></span>${tr.above75}</span><span class="mono">${st.above75} (${st.assessed ? fmtPct(st.above75 / st.assessed * 100) : "0.0"}%)</span></div>
-                <div class="legend-row"><span><span class="dot" style="background:var(--mid)"></span>${tr.midBand}</span><span class="mono">${st.midBand} (${st.assessed ? fmtPct(st.midBand / st.assessed * 100) : "0.0"}%)</span></div>
-                <div class="legend-row"><span><span class="dot" style="background:var(--low)"></span>${tr.below50}</span><span class="mono">${st.below50} (${st.assessed ? fmtPct(st.below50 / st.assessed * 100) : "0.0"}%)</span></div>
+                <div class="legend-row"><span><span class="dot" style="background:var(--high)"></span>${tr.above75}</span><span class="mono">${st.above75} (${fmtPct(st.above75Pct)}%)</span></div>
+                <div class="legend-row"><span><span class="dot" style="background:var(--mid)"></span>${tr.midBand}</span><span class="mono">${st.midBand} (${fmtPct(st.midBandPct)}%)</span></div>
+                <div class="legend-row"><span><span class="dot" style="background:var(--low)"></span>${tr.below50}</span><span class="mono">${st.below50} (${fmtPct(st.below50Pct)}%)</span></div>
               </div>
             </div>
           </div>
@@ -529,7 +615,7 @@
     function renderComparisonCard() {
       if (state.sections.length <= 1) return "";
       return `<div class="card"><strong>${t().compareSec}</strong>${state.sections.map(sec => {
-        const s = computeStats(sec.id);
+        const s = Core.computeStats(state, sec.id);
         const col = !s.assessed ? "#9aa" : s.avgPct >= 75 ? "#0E7C5B" : s.avgPct >= 50 ? "#C48212" : "#C63F37";
         return `<div class="bar-wrap" style="cursor:pointer" onclick="selectSection(${sec.id})">
           <div class="bar-head"><span><strong>${esc(sec.name)}</strong> (${s.assessed}/${s.totalStudents})</span><span class="mono">${s.assessed ? fmtPct(s.avgPct) + "%" : "—"}</span></div>
@@ -541,10 +627,10 @@
     function emptyCard() {
       const tr = t();
       return `<div class="card empty">
-        <div style="font-size:36px">🏫</div>
+        <div style="font-size:34px">🏫</div>
         <h3 style="margin:8px 0 4px">${tr.emptyTitle}</h3>
         <p class="muted" style="margin:0 0 14px">${tr.emptySub}</p>
-        <div class="row" style="justify-content:center;flex-wrap:wrap">
+        <div class="row wrap" style="justify-content:center">
           <button class="btn" onclick="openStudentModal()">+ ${tr.addStudent}</button>
           <button class="btn secondary" onclick="loadDemoData()">${tr.loadDemo}</button>
         </div>
@@ -566,15 +652,15 @@
           <input placeholder="${tr.search}" value="${esc(searchQuery)}" oninput="searchQuery=this.value;render()" />
           <button class="btn" onclick="openStudentModal()">+</button>
         </div>
-        <div class="muted">${esc(st.sec.name)} • ${rows.length} ${tr.enrolled}</div>
-        ${st.rows.length === 0 ? emptyCard() : rows.map(r => {
+        <div class="muted">${esc(st.sec.name)} • ${tr.maleCount}: <strong>${st.maleCount}</strong> • ${tr.femaleCount}: <strong>${st.femaleCount}</strong> • ${tr.total}: <strong>${rows.length}</strong></div>
+        ${st.rows.length === 0 ? emptyCard() : rows.map((r, i) => {
           const init = r.student.fullName.split(/\s+/).slice(0,2).map(w => w[0] || "").join("").toUpperCase() || "S";
           return `<div class="student-row">
             <div class="avatar">${esc(init)}</div>
             <div style="flex:1;min-width:0">
-              <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.student.fullName)}</div>
-              <div class="muted mono">${r.student.code ? "#" + esc(r.student.code) + " • " : ""}${r.student.gender ? esc(r.student.gender) + " • " : ""}${r.hasAny ? `${fmt(r.total)}/${tw} (${fmtPct(r.pct)}%)` : ""}</div>
-              <div style="margin-top:4px">${bandBadge(r.band)}</div>
+              <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i + 1}. ${esc(r.student.fullName)}</div>
+              <div class="muted mono">${r.student.age ? esc(r.student.age) + "y • " : ""}${r.student.gender ? esc(r.student.gender) + " • " : ""}${r.hasAny ? `${fmt(r.total)}/${tw} (${fmtPct(r.pct)}%)` : ""}</div>
+              <div style="margin-top:4px">${bandBadge(r.band)}${r.remark ? ` <span class="muted">• ${esc(r.remark)}</span>` : ""}</div>
             </div>
             <button class="btn secondary small" onclick="openStudentModal(${r.student.id})">✏️</button>
             <button class="btn danger small" onclick="deleteStudent(${r.student.id})">🗑️</button>
@@ -587,23 +673,26 @@
       const tr = t(), tw = totalWeight();
       if (!st.rows.length) return emptyCard();
       return `
-        <div class="card" style="background:var(--secondary-container);color:var(--on-secondary-container);padding:12px 14px;display:flex;justify-content:space-between">
-          <span class="mono">${tr.ca} ${state.settings.caWeight} • ${tr.mid} ${state.settings.midtermWeight} • ${tr.final} ${state.settings.finalWeight}</span>
-          <strong class="mono">${tr.total}: ${tw}</strong>
+        <div class="card" style="background:var(--secondary-container);color:var(--on-secondary-container);padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span class="mono">CONT ${state.settings.caWeight}% • MID ${state.settings.midtermWeight}% • FINAL ${state.settings.finalWeight}%</span>
+          <strong class="mono">${tr.total}: ${tw}%</strong>
         </div>
         <div class="muted">${tr.scoreHint}</div>
-        <div style="border:1px solid var(--outline);border-radius:14px;overflow:hidden">
+        <div class="table-scroll">
           <table>
-            <thead><tr><th>${tr.fullName}</th><th>${tr.ca}</th><th>${tr.mid}</th><th>${tr.final}</th><th>${tr.total}</th></tr></thead>
+            <thead><tr><th>NO.</th><th class="name-col">${tr.fullName}</th><th>SEX</th><th>CONT(${state.settings.caWeight})</th><th>MID(${state.settings.midtermWeight})</th><th>FINAL(${state.settings.finalWeight})</th><th>TOTAL(${tw})</th><th>REMARK</th></tr></thead>
             <tbody>
               ${st.rows.map((r, i) => {
                 const col = r.band === "low" ? "var(--low)" : r.band === "mid" ? "var(--mid)" : r.band === "high" ? "var(--high)" : "var(--ink-muted)";
                 return `<tr class="score-row" onclick="openScoreModal(${i})">
-                  <td>${esc(r.student.fullName)}${r.rank ? `<div class="muted mono" style="font-size:11px">#${r.rank} • ${fmtPct(r.pct)}%</div>` : ""}</td>
+                  <td class="mono">${i + 1}</td>
+                  <td class="name-col">${esc(r.student.fullName)}${r.rank ? `<div class="muted mono" style="font-size:10.5px">#${r.rank} • ${fmtPct(r.pct)}%</div>` : ""}</td>
+                  <td>${esc(r.student.gender || "")}</td>
                   <td class="mono">${r.ca !== null ? fmt(r.ca) : "—"}</td>
                   <td class="mono">${r.mid !== null ? fmt(r.mid) : "—"}</td>
                   <td class="mono">${r.fin !== null ? fmt(r.fin) : "—"}</td>
                   <td class="mono" style="color:${col};font-weight:800">${r.hasAny ? fmt(r.total) : "—"}</td>
+                  <td style="font-size:11px;color:var(--ink-muted)">${esc(r.remark)}</td>
                 </tr>`;
               }).join("")}
             </tbody>
@@ -612,13 +701,82 @@
       `;
     }
 
+    function buildOfficialMarkListHtml(st) {
+      const tw = totalWeight();
+      const school = state.settings.schoolName || "SCHOOL NAME & CAMPUS";
+      const year = state.settings.academicYear || "2026/27 ACADEMIC YEAR";
+      const sem = state.settings.semester || "1st SEMESTER";
+      const title = state.settings.reportTitle || "CONTINUOUS ASSESSMENT MARK LIST";
+      const subj = state.settings.subject || "__________________";
+      const subHeaders = Array.from({ length: CA_SUB_COUNT }, (_, i) => `<th style="width:20px">${i + 1}</th>`).join("");
+      const dataRows = st.rows.map((r, i) => {
+        const subCells = Array.from({ length: CA_SUB_COUNT }, (_, k) => {
+          const v = r.caSubs?.[k];
+          return `<td>${v !== null && v !== undefined && v !== "" ? fmt(Number(v)) : ""}</td>`;
+        }).join("");
+        return `<tr>
+          <td>${i + 1}</td>
+          <td class="left">${esc(r.student.fullName)}</td>
+          <td>${esc(r.student.age || "")}</td>
+          <td>${esc(r.student.gender || "")}</td>
+          ${subCells}
+          <td><b>${r.ca !== null ? fmt(r.ca) : ""}</b></td>
+          <td>${r.mid !== null ? fmt(r.mid) : ""}</td>
+          <td>${r.fin !== null ? fmt(r.fin) : ""}</td>
+          <td><b>${r.hasAny ? fmt(r.total) : ""}</b></td>
+          <td>${esc(r.remark || "")}</td>
+        </tr>`;
+      }).join("");
+      const blankRows = Array.from({ length: Math.max(0, 12 - st.rows.length) }, (_, idx) =>
+        `<tr><td>${st.rows.length + idx + 1}</td><td></td><td></td><td></td>${Array(CA_SUB_COUNT).fill("<td></td>").join("")}<td></td><td></td><td></td><td></td><td></td></tr>`
+      ).join("");
+      return `
+        <div class="marklist-paper">
+          <h2>${esc(school.toUpperCase())} &nbsp; ${esc(year.toUpperCase())}</h2>
+          <h3>${esc(sem.toUpperCase())} ${esc(title.toUpperCase())}</h3>
+          <div class="ml-meta">
+            <span>SUBJECT: <u>&nbsp;${esc(subj)}&nbsp;</u></span>
+            <span>GRADE AND SECTION: <u>&nbsp;${esc(st.sec.name)}&nbsp;</u></span>
+          </div>
+          <div class="ml-meta">
+            <span>MALE: <u>&nbsp;${st.maleCount}&nbsp;</u> &nbsp;&nbsp; FEMALE: <u>&nbsp;${st.femaleCount}&nbsp;</u> &nbsp;&nbsp; TOTAL: <u>&nbsp;${st.totalStudents}&nbsp;</u></span>
+            <span>AVG: ${st.assessed ? fmtPct(st.avgPct) + "%" : "-"} | HIGH: ${st.assessed ? fmt(st.high) : "-"} | LOW: ${st.assessed ? fmt(st.low) : "-"} | &lt;50%: ${st.below50} | 50–74.99%: ${st.midBand} | ≥75%: ${st.above75}</span>
+          </div>
+          <table class="ml-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:26px">NO.</th>
+                <th rowspan="2" style="min-width:155px">STUDENTS' NAME</th>
+                <th rowspan="2" style="width:32px">AGE</th>
+                <th rowspan="2" style="width:32px">SEX</th>
+                <th colspan="${CA_SUB_COUNT}">TYPES OF CONTINUOUS ASSESSMENT</th>
+                <th rowspan="2" style="width:46px">TOTAL CONT (${state.settings.caWeight}%)</th>
+                <th rowspan="2" style="width:42px">MID (${state.settings.midtermWeight}%)</th>
+                <th rowspan="2" style="width:42px">FINAL (${state.settings.finalWeight}%)</th>
+                <th rowspan="2" style="width:46px">TOTAL (${tw}%)</th>
+                <th rowspan="2" style="min-width:58px">REMARK</th>
+              </tr>
+              <tr>${subHeaders}</tr>
+            </thead>
+            <tbody>${dataRows}${blankRows}</tbody>
+          </table>
+          <div class="ml-sign">
+            TEACHER'S NAME: <span class="ml-line">${esc(state.settings.teacherName || "")}</span> &nbsp;&nbsp; SIGN: <span class="ml-line"></span> &nbsp;&nbsp;
+            DEPT HEAD NAME &amp; SIGN: <span class="ml-line">${esc(state.settings.deptHeadName || "")}</span> &nbsp;&nbsp; DATE: <span class="ml-line" style="min-width:75px"></span><br/>
+            Director's Name: <span class="ml-line">${esc(state.settings.directorName || "")}</span> &nbsp;&nbsp; Mid Exam Sign.: <span class="ml-line"></span> &nbsp;&nbsp; Date: <span class="ml-line" style="min-width:75px"></span> &nbsp;&nbsp;
+            Final Sign.: <span class="ml-line"></span> &nbsp;&nbsp; Date: <span class="ml-line" style="min-width:75px"></span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderReports(st) {
-      const tr = t(), tw = totalWeight();
-      const summary = anonSummary(st);
+      const tr = t();
+      const summary = Core.buildAnonymousAiSummary(state, st.sec.id);
       return `
         <div class="card">
           <div class="row space-between">
-            <strong>${esc(st.grade.name)} — ${esc(st.sec.name)}</strong>
+            <strong>${esc(st.grade.name)} — ${esc(st.sec.name)} (${tr.maleCount}: ${st.maleCount} / ${tr.femaleCount}: ${st.femaleCount})</strong>
             <span class="band high">${st.assessed}/${st.totalStudents}</span>
           </div>
           <div class="grid-2" style="margin-top:12px">
@@ -631,25 +789,34 @@
             <span class="band high" style="flex:1;text-align:center">≥75%: ${st.above75}</span>
           </div>
         </div>
+
         <div class="card" style="display:flex;flex-direction:column;gap:8px">
-          <button class="btn btn-block" onclick="exportExcel()">📊 ${tr.exportExcel}</button>
-          <button class="btn btn-block" style="background:var(--tertiary)" onclick="exportWord()">📄 ${tr.exportWord}</button>
+          <strong>${tr.previewMarkList}</strong>
+          <div class="table-scroll" style="padding:4px">${buildOfficialMarkListHtml(st)}</div>
+          <button class="btn amber btn-block" onclick="printMarkList()">🖨️ ${tr.printMarkList}</button>
+          <button class="btn btn-block" onclick="exportXlsxSingle()">📊 ${tr.exportXlsxOne}</button>
+          <button class="btn btn-block" style="background:#0A7B64" onclick="exportXlsxAll()">📚 ${tr.exportXlsxAll}</button>
+          <button class="btn blue btn-block" onclick="exportDocxReport()">📄 ${tr.exportDocx}</button>
           <button class="btn secondary btn-block" onclick="exportCsv()">⬇️ ${tr.exportCsv}</button>
         </div>
+
         <div class="card">
-          <strong>${tr.importCsv} (${esc(st.sec.name)})</strong>
+          <strong>📥 ${tr.importTitle} (${esc(st.sec.name)})</strong>
+          <div class="muted" style="margin:4px 0 8px">${tr.importHint}</div>
           <div class="row space-between" style="margin:8px 0">
             <span class="muted">${tr.replaceExisting}</span>
             <input type="checkbox" style="width:20px;height:20px" ${replaceOnImport ? "checked" : ""} onchange="replaceOnImport=this.checked" />
           </div>
-          <input type="file" accept=".csv,text/csv" onchange="importCsvFile(this)" />
+          <input type="file" accept=".xlsx,.docx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv" onchange="importAnyFile(this)" />
         </div>
+
         <div class="card" style="display:flex;flex-direction:column;gap:8px">
           <strong>${tr.backupTitle}</strong>
           <button class="btn btn-block" onclick="backupJson()">💾 ${tr.backupBtn}</button>
           <label style="margin:4px 0 0">${tr.restoreBtn}</label>
           <input type="file" accept=".json,application/json" onchange="restoreJsonFile(this)" />
         </div>
+
         <div class="card">
           <strong>🛡️ ${tr.anonTitle}</strong>
           <div class="muted" style="margin-top:4px">${tr.anonNote}</div>
@@ -659,8 +826,84 @@
       `;
     }
 
+    function renderAi(st) {
+      const tr = t();
+      const online = navigator.onLine !== false;
+      const configured = AI.isConfigured(state.settings);
+      const summary = Core.buildAnonymousAiSummary(state, st.sec.id);
+
+      return `
+        <div class="card" style="background:linear-gradient(135deg,#0E5A4C,#1C4A6E);color:#fff;border:none">
+          <div class="row space-between">
+            <strong style="font-size:16px">✨ ${tr.aiTitle}</strong>
+            <span class="hero-badge">${online ? "🟢 " + tr.online : "🔴 " + tr.offline}</span>
+          </div>
+          <div style="font-size:12px;opacity:.92;margin-top:6px">🔒 ${tr.anonNote}</div>
+          <div style="font-size:11.5px;opacity:.85;margin-top:4px">${tr.aiOnlineNote}</div>
+        </div>
+
+        <div class="card" style="padding:10px 14px">
+          <div class="row space-between" style="cursor:pointer" onclick="aiPayloadOpen=!aiPayloadOpen;render()">
+            <span style="font-size:12.5px;font-weight:700;color:var(--primary)">🛡️ ${tr.viewPayload}</span>
+            <span>${aiPayloadOpen ? "▲" : "▼"}</span>
+          </div>
+          ${aiPayloadOpen ? `<pre class="payload">${esc(summary)}</pre>` : ""}
+        </div>
+
+        ${!configured ? `
+          <div class="warn-box">
+            <strong>🔑 ${tr.aiSetupTitle}</strong>
+            <p style="margin:6px 0 10px">${tr.aiSetupBody}</p>
+            <button class="btn small" onclick="switchTab('settings')">⚙️ ${tr.aiOpenSettings}</button>
+          </div>
+        ` : ""}
+
+        <div class="row" style="overflow-x:auto;padding-bottom:4px">
+          ${tr.aiPrompts.map((p, idx) => `<button class="chip" onclick="useQuickPrompt(${idx})">${esc(p)}</button>`).join("")}
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div class="chat-list" id="aiChatList">
+            ${aiMessages.length === 0 ? `<div class="muted" style="text-align:center;padding:12px">${state.settings.lang === "am" ? "በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ፣ ወይም ማይክሮፎኑን ተጭነው ይናገሩ።" : "Ask a question in Amharic or English, or tap the mic to speak."}</div>` :
+              aiMessages.map((m, idx) => `
+                <div class="bubble ${m.isError ? "err" : (m.isUser ? "user" : "ai")}">
+                  <div>${esc(m.text)}</div>
+                  ${!m.isUser && !m.isError ? `
+                    <div class="row" style="margin-top:8px;justify-content:flex-end">
+                      <button class="btn secondary small" onclick="toggleSpeak(${idx})">${aiSpeakingIdx === idx ? "⏹️ " + tr.aiStop : "🔊 " + tr.aiSpeak}</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")}
+            ${aiBusy ? `<div class="bubble ai muted">⏳ ${state.settings.lang === "am" ? "በመተንተን ላይ…" : "Analyzing anonymous stats…"}</div>` : ""}
+          </div>
+
+          ${aiPendingLeak ? `
+            <div class="warn-box">
+              <strong>⚠️ ${tr.aiLeakTitle}:</strong> ${esc(aiPendingLeak.leaks.join(", "))}
+              <div class="row wrap" style="margin-top:8px">
+                <button class="btn amber small" onclick="sendRedactedPrompt()">🛡️ ${tr.aiLeakBtn}</button>
+                <button class="btn secondary small" onclick="aiPendingLeak=null;render()">${tr.cancel}</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="row" style="align-items:flex-end">
+            <button class="mic-btn ${aiListening ? "listening" : ""}" title="Voice Input" onclick="toggleVoiceInput()">${aiListening ? "⏹️" : "🎙️"}</button>
+            <textarea id="aiInput" placeholder="${tr.aiAskPlaceholder}" oninput="aiDraft=this.value">${esc(aiDraft)}</textarea>
+          </div>
+          <div class="row space-between">
+            <button class="btn secondary small" onclick="aiMessages=[];aiPendingLeak=null;render()">${tr.aiClear}</button>
+            <button class="btn" ${aiBusy || !online ? "disabled" : ""} onclick="submitAiPrompt()">${tr.aiSend} ➤</button>
+          </div>
+          ${aiListening ? `<div class="muted" style="color:var(--low);font-weight:700">🎙️ ${tr.aiListening}</div>` : ""}
+        </div>
+      `;
+    }
+
     function renderSettings() {
       const tr = t();
+      const savedKey = AI.getLocalApiKey();
       return `
         <div class="card">
           <strong>${tr.langLabel}</strong>
@@ -669,22 +912,72 @@
             <button class="chip ${state.settings.lang === "am" ? "active" : ""}" onclick="state.settings.lang='am';saveState();render()">አማርኛ</button>
           </div>
         </div>
+
+        <div class="card">
+          <strong>✨ ${tr.aiSettingsTitle}</strong>
+          <div class="muted" style="margin:4px 0 10px">${tr.aiSetupBody}</div>
+          <div class="field">
+            <label>${tr.aiModeLabel}</label>
+            <select id="aiModeSel" onchange="state.settings.aiMode=this.value;saveState();render()">
+              <option value="gemini_key" ${state.settings.aiMode !== "proxy_url" ? "selected" : ""}>${tr.aiModeKey}</option>
+              <option value="proxy_url" ${state.settings.aiMode === "proxy_url" ? "selected" : ""}>${tr.aiModeProxy}</option>
+            </select>
+          </div>
+          ${state.settings.aiMode === "proxy_url" ? `
+            <div class="field">
+              <label>${tr.aiProxyLabel}</label>
+              <input id="aiProxyInput" placeholder="https://us-central1-your-project.cloudfunctions.net/askGemini" value="${esc(state.settings.aiProxyUrl || "")}" />
+            </div>
+          ` : `
+            <div class="field">
+              <label>${tr.aiKeyLabel}</label>
+              <div class="row">
+                <input id="aiKeyInput" type="${showApiKey ? "text" : "password"}" placeholder="AIza..." value="${esc(savedKey)}" />
+                <button class="btn secondary small" onclick="showApiKey=!showApiKey;render()">${showApiKey ? "🙈" : "👁️"}</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>${tr.aiModelLabel}</label>
+              <select id="aiModelSel">
+                <option value="gemini-3.8-flash" ${state.settings.aiModel === "gemini-3.8-flash" ? "selected" : ""}>gemini-3.8-flash (Recommended)</option>
+                <option value="gemini-flash-latest" ${state.settings.aiModel === "gemini-flash-latest" ? "selected" : ""}>gemini-flash-latest</option>
+                <option value="gemini-3.5-flash-lite" ${state.settings.aiModel === "gemini-3.5-flash-lite" ? "selected" : ""}>gemini-3.5-flash-lite (Fast)</option>
+              </select>
+            </div>
+          `}
+          <div class="row wrap">
+            <button class="btn" style="flex:1" onclick="saveAiSettings()">${tr.save}</button>
+            ${savedKey ? `<button class="btn danger small" onclick="AI.setLocalApiKey('');showToast('API key cleared.');render()">${tr.aiKeyClear}</button>` : ""}
+          </div>
+        </div>
+
         <div class="card">
           <strong>${tr.schoolProfile}</strong>
-          <div class="field" style="margin-top:8px"><label>${tr.schoolName}</label><input id="setSchool" value="${esc(state.settings.schoolName)}" /></div>
-          <div class="field"><label>${tr.year}</label><input id="setYear" value="${esc(state.settings.academicYear)}" /></div>
-          <div class="field"><label>${tr.subject}</label><input id="setSubject" value="${esc(state.settings.subject)}" /></div>
+          <div class="field" style="margin-top:8px"><label>${tr.schoolName}</label><input id="setSchool" placeholder='"ETHIO-PARENTS" PRIMARY AND MIDDLE SCHOOL, GULLELE CAMPUS' value="${esc(state.settings.schoolName)}" /></div>
+          <div class="grid-2">
+            <div class="field"><label>${tr.year}</label><input id="setYear" value="${esc(state.settings.academicYear)}" /></div>
+            <div class="field"><label>${tr.semester}</label><input id="setSem" value="${esc(state.settings.semester)}" /></div>
+          </div>
+          <div class="field"><label>${tr.reportTitle}</label><input id="setRepTitle" value="${esc(state.settings.reportTitle)}" /></div>
+          <div class="field"><label>${tr.subject}</label><input id="setSubject" placeholder="e.g. Music, Mathematics" value="${esc(state.settings.subject)}" /></div>
+          <div class="field"><label>${tr.teacherName}</label><input id="setTeacher" value="${esc(state.settings.teacherName)}" /></div>
+          <div class="grid-2">
+            <div class="field"><label>${tr.deptHeadName}</label><input id="setDept" value="${esc(state.settings.deptHeadName)}" /></div>
+            <div class="field"><label>${tr.directorName}</label><input id="setDir" value="${esc(state.settings.directorName)}" /></div>
+          </div>
           <button class="btn btn-block" onclick="saveProfile()">${tr.save}</button>
         </div>
+
         <div class="card">
           <strong>${tr.weightsTitle}</strong>
-          <div class="grid-2" style="margin-top:8px">
+          <div class="grid-3" style="margin-top:8px">
             <div class="field"><label>${tr.ca}</label><input id="wCa" type="number" step="0.5" value="${state.settings.caWeight}" /></div>
             <div class="field"><label>${tr.mid}</label><input id="wMid" type="number" step="0.5" value="${state.settings.midtermWeight}" /></div>
+            <div class="field"><label>${tr.final}</label><input id="wFin" type="number" step="0.5" value="${state.settings.finalWeight}" /></div>
           </div>
-          <div class="field"><label>${tr.final}</label><input id="wFin" type="number" step="0.5" value="${state.settings.finalWeight}" /></div>
           <button class="btn btn-block" onclick="saveWeights()">${tr.saveWeights}</button>
         </div>
+
         <div class="card">
           <strong>${tr.gradesTitle}</strong>
           ${state.grades.map(g => {
@@ -694,16 +987,36 @@
                 <strong>${esc(g.name)}</strong>
                 <button class="btn secondary small" onclick="promptAddSection(${g.id})">+ ${tr.addSection}</button>
               </div>
-              <div class="row" style="flex-wrap:wrap;margin-top:6px">
+              <div class="row wrap" style="margin-top:6px">
                 ${secs.map(s => `<span class="chip">${esc(s.name)} ${secs.length > 1 ? `<span onclick="deleteSection(${s.id})" style="color:var(--low);cursor:pointer">×</span>` : ""}</span>`).join("")}
               </div>
             </div>`;
           }).join("")}
           <button class="btn secondary btn-block" style="margin-top:10px" onclick="promptAddGrade()">+ ${tr.addGrade}</button>
         </div>
+
+        <div class="card">
+          <strong>🧪 ${tr.testsTitle}</strong>
+          <div class="muted" style="margin:4px 0 10px">${tr.testsDesc}</div>
+          <button class="btn blue btn-block" onclick="runBrowserSelfTests()">▶️ ${tr.testsRunBtn}</button>
+          ${testResults ? `
+            <div style="margin-top:12px">
+              <div style="font-weight:800;margin-bottom:6px;color:${testResults.failed === 0 ? "var(--high)" : "var(--low)"}">
+                ${testResults.passed}/${testResults.items.length} Passed
+              </div>
+              ${testResults.items.map(it => `
+                <div class="test-row">
+                  <span>${it.ok ? "✅" : "❌"} ${esc(it.name)}</span>
+                  <span class="mono muted">${it.ok ? "OK" : esc(it.err)}</span>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
       `;
     }
 
+    // ---------- Student & Score Modals ----------
     function openStudentModal(editId) {
       const tr = t();
       const s = editId ? state.students.find(x => x.id === editId) : null;
@@ -712,13 +1025,16 @@
           <div class="modal">
             <h2>${s ? tr.editStudent : tr.addStudent}</h2>
             <div class="field"><label>${tr.fullName}</label><input id="stName" value="${esc(s?.fullName || "")}" autofocus /></div>
-            <div class="field"><label>${tr.code}</label><input id="stCode" value="${esc(s?.code || "")}" /></div>
-            <div class="field"><label>${tr.gender}</label>
-              <select id="stGender">
-                <option value="" ${!s?.gender ? "selected" : ""}>${tr.unspecified}</option>
-                <option value="M" ${s?.gender === "M" ? "selected" : ""}>${tr.male}</option>
-                <option value="F" ${s?.gender === "F" ? "selected" : ""}>${tr.female}</option>
-              </select>
+            <div class="grid-3">
+              <div class="field"><label>${tr.age}</label><input id="stAge" type="number" value="${esc(s?.age || "")}" /></div>
+              <div class="field"><label>${tr.sex}</label>
+                <select id="stGender">
+                  <option value="" ${!s?.gender ? "selected" : ""}>${tr.unspecified}</option>
+                  <option value="M" ${s?.gender === "M" ? "selected" : ""}>${tr.male}</option>
+                  <option value="F" ${s?.gender === "F" ? "selected" : ""}>${tr.female}</option>
+                </select>
+              </div>
+              <div class="field"><label>${tr.code}</label><input id="stCode" value="${esc(s?.code || "")}" /></div>
             </div>
             <div class="row" style="justify-content:flex-end">
               <button class="btn secondary" onclick="closeModal()">${tr.cancel}</button>
@@ -731,13 +1047,14 @@
     function submitStudent(editId) {
       const name = document.getElementById("stName").value.trim();
       const code = document.getElementById("stCode").value.trim();
+      const age = document.getElementById("stAge").value.trim();
       const gender = document.getElementById("stGender").value;
       if (!name) return showToast(t().nameReq);
       if (editId) {
         const s = state.students.find(x => x.id === editId);
-        if (s) { s.fullName = name; s.code = code; s.gender = gender; }
+        if (s) { s.fullName = name; s.code = code; s.age = age; s.gender = gender; }
       } else {
-        state.students.push({ id: state.nextId++, sectionId: state.settings.activeSectionId, fullName: name, code, gender });
+        state.students.push({ id: state.nextId++, sectionId: state.settings.activeSectionId, fullName: name, code, age, gender });
       }
       saveState(); closeModal(); render();
     }
@@ -748,20 +1065,34 @@
       saveState(); render();
     }
 
+    function sumCaSubsToInput() {
+      const vals = Array.from({ length: CA_SUB_COUNT }, (_, i) => {
+        const v = document.getElementById(`caSub_${i}`)?.value.trim();
+        return v === "" || v === undefined ? null : Number(v);
+      });
+      const sum = Core.sumCaSubs(vals);
+      if (sum !== null) document.getElementById("mCa").value = sum;
+    }
+
     function openScoreModal(idx) {
       const tr = t();
-      const rows = computeRows(state.settings.activeSectionId);
+      const rows = Core.computeRows(state, state.settings.activeSectionId);
       const r = rows[idx];
       if (!r) return;
+      const subInputs = Array.from({ length: CA_SUB_COUNT }, (_, k) =>
+        `<input id="caSub_${k}" class="ca-sub-input" type="number" step="0.5" placeholder="${k+1}" value="${r.caSubs?.[k] ?? ""}" oninput="sumCaSubsToInput()" />`
+      ).join("");
       document.getElementById("modalRoot").innerHTML = `
         <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
           <div class="modal">
-            <h2>${esc(r.student.fullName)} (${idx + 1}/${rows.length})</h2>
-            <div class="grid-2">
-              <div class="field"><label>${tr.ca} (/${state.settings.caWeight})</label><input id="mCa" type="number" step="0.5" value="${r.ca ?? ""}" /></div>
-              <div class="field"><label>${tr.mid} (/${state.settings.midtermWeight})</label><input id="mMid" type="number" step="0.5" value="${r.mid ?? ""}" /></div>
+            <h2>${idx + 1}. ${esc(r.student.fullName)} (${esc(r.student.gender || "-")})</h2>
+            <div class="field"><label>${tr.caSubsTitle}</label><div class="grid-5">${subInputs}</div></div>
+            <div class="grid-3">
+              <div class="field"><label>CONT (/${state.settings.caWeight})</label><input id="mCa" type="number" step="0.5" value="${r.ca ?? ""}" /></div>
+              <div class="field"><label>MID (/${state.settings.midtermWeight})</label><input id="mMid" type="number" step="0.5" value="${r.mid ?? ""}" /></div>
+              <div class="field"><label>FINAL (/${state.settings.finalWeight})</label><input id="mFin" type="number" step="0.5" value="${r.fin ?? ""}" /></div>
             </div>
-            <div class="field"><label>${tr.final} (/${state.settings.finalWeight})</label><input id="mFin" type="number" step="0.5" value="${r.fin ?? ""}" /></div>
+            <div class="field"><label>${tr.remark}</label><input id="mRem" value="${esc(r.remark || "")}" /></div>
             <div class="row space-between">
               <button class="btn secondary" ${idx === 0 ? "disabled" : ""} onclick="saveScore(${r.student.id}, ${idx - 1})">${tr.prev}</button>
               <button class="btn secondary" onclick="saveScore(${r.student.id}, -1)">${tr.close}</button>
@@ -773,21 +1104,42 @@
     function saveScore(studentId, nextIdx) {
       const parse = id => { const v = document.getElementById(id).value.trim(); return v === "" ? null : Number(v); };
       const ca = parse("mCa"), mid = parse("mMid"), fin = parse("mFin");
+      const remark = document.getElementById("mRem").value.trim();
+      const caSubs = Array.from({ length: CA_SUB_COUNT }, (_, k) => {
+        const v = document.getElementById(`caSub_${k}`).value.trim();
+        return v === "" ? null : Number(v);
+      });
       if ((ca !== null && (isNaN(ca) || ca < 0 || ca > state.settings.caWeight)) ||
           (mid !== null && (isNaN(mid) || mid < 0 || mid > state.settings.midtermWeight)) ||
           (fin !== null && (isNaN(fin) || fin < 0 || fin > state.settings.finalWeight))) {
         return showToast(t().invalidScore);
       }
-      state.marks[studentId] = { ca, mid, fin };
+      state.marks[studentId] = { ca, mid, fin, remark, caSubs };
       saveState();
       if (nextIdx >= 0) { render(); openScoreModal(nextIdx); }
       else { closeModal(); render(); }
     }
 
+    // ---------- Settings Handlers ----------
+    function saveAiSettings() {
+      if (state.settings.aiMode === "proxy_url") {
+        state.settings.aiProxyUrl = (document.getElementById("aiProxyInput")?.value || "").trim();
+      } else {
+        const key = (document.getElementById("aiKeyInput")?.value || "").trim();
+        AI.setLocalApiKey(key);
+        state.settings.aiModel = document.getElementById("aiModelSel")?.value || "gemini-3.8-flash";
+      }
+      saveState(); showToast("AI settings saved locally!"); render();
+    }
     function saveProfile() {
       state.settings.schoolName = document.getElementById("setSchool").value.trim();
       state.settings.academicYear = document.getElementById("setYear").value.trim();
+      state.settings.semester = document.getElementById("setSem").value.trim();
+      state.settings.reportTitle = document.getElementById("setRepTitle").value.trim();
       state.settings.subject = document.getElementById("setSubject").value.trim();
+      state.settings.teacherName = document.getElementById("setTeacher").value.trim();
+      state.settings.deptHeadName = document.getElementById("setDept").value.trim();
+      state.settings.directorName = document.getElementById("setDir").value.trim();
       saveState(); showToast("Saved!"); render();
     }
     function saveWeights() {
@@ -822,77 +1174,91 @@
       saveState(); render();
     }
 
-    function downloadFile(name, content, mime) {
-      const blob = new Blob([content], { type: mime });
+    // ---------- Export & Real OOXML Import ----------
+    function downloadBlob(name, data, mime) {
+      const blob = new Blob([data], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
     }
-
+    function printMarkList() {
+      const st = Core.computeStats(state, state.settings.activeSectionId);
+      document.getElementById("printSheet").innerHTML = buildOfficialMarkListHtml(st);
+      window.print();
+    }
+    function exportXlsxSingle() {
+      const st = Core.computeStats(state, state.settings.activeSectionId);
+      const bytes = OOXML.exportXlsx([{ sheetName: st.sec.name, stats: st }], state.settings);
+      downloadBlob(`MarkList_${st.sec.name}.xlsx`, bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      showToast(`Exported MarkList_${st.sec.name}.xlsx`);
+    }
+    function exportXlsxAll() {
+      const bundles = state.sections.map(sec => ({ sheetName: sec.name, stats: Core.computeStats(state, sec.id) }));
+      const bytes = OOXML.exportXlsx(bundles, state.settings);
+      downloadBlob(`StudentAssessment_AllSections.xlsx`, bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      showToast("Exported All Sections Workbook (.xlsx)");
+    }
+    function exportDocxReport() {
+      const st = Core.computeStats(state, state.settings.activeSectionId);
+      const bytes = OOXML.exportDocx(st, state.settings);
+      downloadBlob(`MarkList_${st.sec.name}.docx`, bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      showToast(`Exported MarkList_${st.sec.name}.docx`);
+    }
     function exportCsv() {
-      const st = computeStats(state.settings.activeSectionId);
-      const header = ["No.", "Student ID", "Student Name", "Gender", `CA (${state.settings.caWeight})`, `Midterm (${state.settings.midtermWeight})`, `Final (${state.settings.finalWeight})`, `Total (${totalWeight()})`, "Percent (%)", "Rank"];
-      const csvEsc = v => { const s = String(v ?? ""); return /[,"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-      const lines = [header.map(csvEsc).join(",")];
-      st.rows.forEach((r, i) => lines.push([i + 1, r.student.code, r.student.fullName, r.student.gender, r.ca ?? "", r.mid ?? "", r.fin ?? "", r.hasAny ? fmt(r.total) : "", r.hasAny ? fmtPct(r.pct) : "", r.rank ?? ""].map(csvEsc).join(",")));
-      downloadFile(`Assessment_${st.sec.name}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      const st = Core.computeStats(state, state.settings.activeSectionId);
+      downloadBlob(`MarkList_${st.sec.name}.csv`, Core.buildCsvString(st, state.settings), "text/csv;charset=utf-8");
+      showToast(`Exported MarkList_${st.sec.name}.csv`);
     }
 
-    function exportHtmlTable(ext, mime) {
-      const st = computeStats(state.settings.activeSectionId);
-      const html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%}th{background:#0E5A4C;color:#fff;padding:6px;border:1px solid #999}td{padding:6px;border:1px solid #ccc;text-align:center}td.name{text-align:left}</style></head><body><h2>${esc(state.settings.schoolName || "Student Assessment Report")} — ${esc(st.grade.name)} / ${esc(st.sec.name)}</h2><p>Subject: ${esc(state.settings.subject || "-")} | Year: ${esc(state.settings.academicYear)} | Average: ${st.assessed ? fmtPct(st.avgPct) + "%" : "-"} | High: ${st.assessed ? fmt(st.high) : "-"} | Low: ${st.assessed ? fmt(st.low) : "-"} | &lt;50%: ${st.below50} | 50–74.99%: ${st.midBand} | ≥75%: ${st.above75}</p><table><thead><tr><th>No.</th><th>ID</th><th>Student Name</th><th>Gender</th><th>CA (${state.settings.caWeight})</th><th>Mid (${state.settings.midtermWeight})</th><th>Final (${state.settings.finalWeight})</th><th>Total (${totalWeight()})</th><th>%</th><th>Rank</th></tr></thead><tbody>${st.rows.map((r, i) => `<tr><td>${i+1}</td><td>${esc(r.student.code)}</td><td class="name">${esc(r.student.fullName)}</td><td>${esc(r.student.gender)}</td><td>${r.ca ?? ""}</td><td>${r.mid ?? ""}</td><td>${r.fin ?? ""}</td><td>${r.hasAny ? fmt(r.total) : ""}</td><td>${r.hasAny ? fmtPct(r.pct) + "%" : ""}</td><td>${r.rank ?? ""}</td></tr>`).join("")}</tbody></table></body></html>`;
-      downloadFile(`Assessment_${st.sec.name}.${ext}`, "\uFEFF" + html, mime);
-    }
-    function exportExcel() { exportHtmlTable("xls", "application/vnd.ms-excel;charset=utf-8"); }
-    function exportWord() { exportHtmlTable("doc", "application/msword;charset=utf-8"); }
-
-    function importCsvFile(input) {
-      const file = input.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const text = String(reader.result || "").replace(/^\uFEFF/, "");
-        const lines = text.split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) return showToast("No rows found.");
-        const parseLine = line => {
-          const out = []; let cur = "", q = false;
-          for (let i = 0; i < line.length; i++) {
-            const c = line[i];
-            if (q) { if (c === '"' && line[i+1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
-            else if (c === '"') q = true;
-            else if (c === ",") { out.push(cur.trim()); cur = ""; }
-            else cur += c;
-          }
-          out.push(cur.trim()); return out;
-        };
-        const headers = parseLine(lines[0]).map(h => h.toLowerCase());
-        const find = keys => headers.findIndex(h => keys.some(k => h.includes(k)));
-        let iName = find(["student name", "full name", "name", "ስም"]);
-        if (iName < 0) iName = 0;
-        const iCode = find(["id", "roll", "code", "መታወቂያ"]);
-        const iGen = find(["gender", "sex", "ጾታ"]);
-        const iCa = find(["ca", "continuous", "ተከታታይ"]);
-        const iMid = find(["mid", "መካከለኛ"]);
-        const iFin = find(["final", "ማጠቃለያ"]);
-        if (replaceOnImport) state.students = state.students.filter(s => s.sectionId !== state.settings.activeSectionId);
-        let added = 0;
-        for (let r = 1; r < lines.length; r++) {
-          const cols = parseLine(lines[r]);
-          const name = (cols[iName] || "").trim();
-          if (!name || /^(average|class average|highest|lowest|total|አማካይ|ከፍተኛ|ዝቅተኛ)/i.test(name)) continue;
-          const sid = state.nextId++;
-          state.students.push({ id: sid, sectionId: state.settings.activeSectionId, fullName: name, code: iCode >= 0 ? (cols[iCode] || "") : "", gender: iGen >= 0 ? (cols[iGen] || "").toUpperCase().slice(0,1) : "" });
-          const num = idx => idx >= 0 && cols[idx] !== "" && !isNaN(Number(cols[idx])) ? Number(cols[idx]) : null;
-          const ca = num(iCa), mid = num(iMid), fin = num(iFin);
-          if (ca !== null || mid !== null || fin !== null) state.marks[sid] = { ca, mid, fin };
-          added++;
+    async function importAnyFile(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const lower = file.name.toLowerCase();
+        let records = [];
+        if (lower.endsWith(".xlsx")) {
+          const buf = await file.arrayBuffer();
+          records = await OOXML.importXlsx(buf);
+        } else if (lower.endsWith(".docx")) {
+          const buf = await file.arrayBuffer();
+          records = await OOXML.importDocx(buf);
+        } else {
+          const text = await file.text();
+          records = Core.parseCsvRecords(text);
         }
-        saveState(); showToast(`Imported ${added} student(s).`); input.value = ""; render();
-      };
-      reader.readAsText(file, "UTF-8");
+        if (!records.length) {
+          showToast("No student rows detected in file.");
+          input.value = "";
+          return;
+        }
+        if (replaceOnImport) {
+          state.students = state.students.filter(s => s.sectionId !== state.settings.activeSectionId);
+        }
+        records.forEach(rec => {
+          const sid = state.nextId++;
+          state.students.push({
+            id: sid, sectionId: state.settings.activeSectionId,
+            fullName: rec.fullName, code: rec.studentCode || "",
+            age: rec.age || "", gender: rec.gender || ""
+          });
+          if (rec.caScore !== null || rec.midtermScore !== null || rec.finalScore !== null || rec.remark) {
+            state.marks[sid] = {
+              ca: rec.caScore, mid: rec.midtermScore, fin: rec.finalScore,
+              remark: rec.remark || "", caSubs: rec.caSubs || Array(CA_SUB_COUNT).fill(null)
+            };
+          }
+        });
+        saveState(); showToast(`Imported ${records.length} student(s)!`); render();
+      } catch (err) {
+        showToast("Import error: " + (err?.message || "Invalid file"));
+      }
+      input.value = "";
     }
 
-    function backupJson() { downloadFile(`StudentAssessment_Backup_${Date.now()}.json`, JSON.stringify(state, null, 2), "application/json"); }
+    function backupJson() {
+      downloadBlob(`StudentAssessment_Backup_${Date.now()}.json`, JSON.stringify(state, null, 2), "application/json");
+    }
     function restoreJsonFile(input) {
       const file = input.files?.[0]; if (!file) return;
       const reader = new FileReader();
@@ -901,39 +1267,220 @@
           const parsed = JSON.parse(String(reader.result));
           if (!parsed.grades?.length || !parsed.sections?.length) throw new Error("Invalid");
           if (!confirm("Restore backup and replace current data?")) return;
+          parsed.settings = Object.assign(Core.defaultState().settings, parsed.settings || {});
           state = parsed; saveState(); showToast("Backup restored!"); render();
         } catch { showToast("Invalid backup JSON."); }
         input.value = "";
       };
       reader.readAsText(file, "UTF-8");
     }
-
     function copyAnonSummary() {
-      const txt = anonSummary(computeStats(state.settings.activeSectionId));
+      const txt = Core.buildAnonymousAiSummary(state, state.settings.activeSectionId);
       navigator.clipboard?.writeText(txt).then(() => showToast("Anonymous summary copied!")).catch(() => showToast("Select and copy text above."));
+    }
+
+    // ---------- Gemini AI & Voice Handlers ----------
+    function useQuickPrompt(idx) {
+      aiDraft = t().aiPrompts[idx] || "";
+      render();
+      submitAiPrompt();
+    }
+    async function submitAiPrompt(overrideText) {
+      const tr = t();
+      const text = (overrideText !== undefined ? overrideText : (document.getElementById("aiInput")?.value || aiDraft)).trim();
+      if (!text) return;
+      if (navigator.onLine === false) return showToast(tr.aiOfflineErr);
+      if (!AI.isConfigured(state.settings)) {
+        showToast(tr.aiSetupTitle);
+        return switchTab("settings");
+      }
+      if (overrideText === undefined) {
+        const leaks = Core.detectStudentNameLeak(text, state, state.settings.activeSectionId);
+        if (leaks.length > 0) {
+          aiPendingLeak = { question: text, leaks };
+          render();
+          return;
+        }
+      }
+
+      aiPendingLeak = null;
+      aiDraft = "";
+      const historySnapshot = aiMessages.filter(m => !m.isError);
+      aiMessages.push({ isUser: true, text });
+      aiBusy = true;
+      render();
+
+      try {
+        const anonPayload = Core.buildAnonymousAiSummary(state, state.settings.activeSectionId);
+        const res = await AI.sendAnonymousQuestion({
+          settings: state.settings,
+          question: text,
+          anonymousSummary: anonPayload,
+          history: historySnapshot
+        });
+        aiMessages.push({ isUser: false, text: res.text });
+      } catch (err) {
+        const msg = err?.message === "OFFLINE" ? tr.aiOfflineErr : ("AI Error: " + (err?.message || "Request failed"));
+        aiMessages.push({ isUser: false, text: msg, isError: true });
+      } finally {
+        aiBusy = false;
+        render();
+      }
+    }
+    function sendRedactedPrompt() {
+      if (!aiPendingLeak) return;
+      const safe = Core.redactStudentNames(aiPendingLeak.question, aiPendingLeak.leaks);
+      submitAiPrompt(safe);
+    }
+    function toggleVoiceInput() {
+      const tr = t();
+      if (!AI.hasSpeechRecognition()) return showToast(tr.aiNoSpeech);
+      if (aiListening && aiRecognizer) {
+        aiRecognizer.stop(); aiListening = false; render(); return;
+      }
+      aiRecognizer = AI.createVoiceRecognizer(state.settings.lang, {
+        onResult: (transcript) => {
+          aiDraft = transcript;
+          const el = document.getElementById("aiInput");
+          if (el) el.value = transcript;
+        },
+        onError: (e) => { aiListening = false; showToast("Mic error: " + e); render(); },
+        onEnd: () => { aiListening = false; render(); }
+      });
+      if (aiRecognizer) {
+        aiListening = true;
+        aiRecognizer.start();
+        render();
+      }
+    }
+    function toggleSpeak(idx) {
+      if (aiSpeakingIdx === idx) {
+        AI.stopSpeaking(); aiSpeakingIdx = -1; render(); return;
+      }
+      const msg = aiMessages[idx];
+      if (!msg) return;
+      aiSpeakingIdx = idx; render();
+      AI.speakText(msg.text, state.settings.lang, () => { aiSpeakingIdx = -1; render(); });
+    }
+
+    // ---------- In-Browser Automated Self-Tests (10 Checks) ----------
+    async function runBrowserSelfTests() {
+      const items = [];
+      async function check(name, fn) {
+        try { await fn(); items.push({ name, ok: true }); }
+        catch (e) { items.push({ name, ok: false, err: e?.message || String(e) }); }
+      }
+      function eq(a, b, m) { if (a !== b) throw new Error(m || `${a} !== ${b}`); }
+      function ok(v, m) { if (!v) throw new Error(m || "Expected truthy"); }
+
+      const mk = () => {
+        const s = Core.defaultState();
+        s.settings.schoolName = "TEST SCHOOL"; s.settings.subject = "Music";
+        s.students = [
+          { id: 1, sectionId: 1, fullName: "ሰላም ተስፋዬ", code: "ID-101", age: "12", gender: "F" },
+          { id: 2, sectionId: 1, fullName: "ዳዊት በቀለ", code: "ID-102", age: "12", gender: "M" },
+          { id: 3, sectionId: 1, fullName: "Helen Girma", code: "ID-103", age: "11", gender: "F" },
+          { id: 4, sectionId: 1, fullName: "Yonas Alemu", code: "ID-104", age: "12", gender: "M" },
+          { id: 5, sectionId: 2, fullName: "Sample Student B1", code: "ID-201", age: "12", gender: "M" }
+        ];
+        s.marks = {
+          1: { ca: 22, mid: 9, fin: 13, remark: "Excellent", caSubs: [2,2,3,2,2,3,2,2,2,2] },
+          2: { ca: 15, mid: 6, fin: 9, remark: "Good", caSubs: [1.5,1.5,2,2,1,2,1,1,1.5,1.5] },
+          3: { ca: 10, mid: 4, fin: 6, remark: "Needs help", caSubs: [1,1,1,1,1,1,1,1,1,1] },
+          4: { ca: 22, mid: 9, fin: 13, remark: "Tied top", caSubs: [2,2,3,2,2,3,2,2,2,2] },
+          5: { ca: 18, mid: 7, fin: 10, remark: "Sec B", caSubs: Array(10).fill(null) }
+        };
+        return s;
+      };
+
+      await check("Default Grade 6 (6A/6B/6C) & weights 25/10/15=50", () => {
+        const s = Core.defaultState();
+        eq(s.sections.length, 3); eq(Core.totalWeight(s.settings), 50); eq(s.students.length, 0);
+      });
+      await check("Auto-total, 10 CA sub-sum & tie ranking", () => {
+        const rows = Core.computeRows(mk(), 1);
+        eq(Core.sumCaSubs(rows.find(r => r.student.id === 1).caSubs), 22);
+        eq(rows.find(r => r.student.id === 1).rank, 1);
+        eq(rows.find(r => r.student.id === 4).rank, 1);
+        eq(rows.find(r => r.student.id === 2).rank, 3);
+      });
+      await check("Performance bands (<50%, 50–74.99%, ≥75%)", () => {
+        const st = Core.computeStats(mk(), 1);
+        eq(st.above75, 2); eq(st.midBand, 1); eq(st.below50, 1); eq(st.passRate, 75);
+      });
+      await check("Strict section isolation & Male/Female count", () => {
+        const s = mk();
+        eq(Core.computeStats(s, 1).maleCount, 2);
+        eq(Core.computeStats(s, 1).femaleCount, 2);
+        eq(Core.computeStats(s, 2).totalStudents, 1);
+        eq(Core.computeStats(s, 3).totalStudents, 0);
+      });
+      await check("Configurable weights recalculate totals & bands", () => {
+        const s = mk(); s.settings.caWeight = 40; s.settings.midtermWeight = 20; s.settings.finalWeight = 40;
+        eq(Core.computeStats(s, 1).below50, 4);
+      });
+      await check("Strict AI anonymization (zero names/IDs)", () => {
+        const p = Core.buildAnonymousAiSummary(mk(), 1);
+        for (const f of ["ሰላም", "ዳዊት", "Helen", "Yonas", "ID-101", "Excellent"]) ok(!p.includes(f), "Leak: " + f);
+      });
+      await check("Name-leak warning & redaction", () => {
+        const s = mk();
+        const leaks = Core.detectStudentNameLeak("Help Helen Girma (ID-101)", s, 1);
+        ok(leaks.length >= 2);
+        ok(!Core.redactStudentNames("Help Helen Girma", leaks).includes("Helen"));
+      });
+      await check("CSV round-trip (Amharic UTF-8, skips footer)", () => {
+        const s = mk();
+        const recs = Core.parseCsvRecords(Core.buildCsvString(Core.computeStats(s, 1), s.settings));
+        eq(recs.length, 4);
+        ok(recs.some(r => r.fullName === "ሰላም ተስፋዬ" && r.caScore === 22));
+      });
+      await check("Real .xlsx OOXML multi-sheet round-trip", async () => {
+        const s = mk();
+        const bytes = OOXML.exportXlsx(s.sections.map(sec => ({ sheetName: sec.name, stats: Core.computeStats(s, sec.id) })), s.settings);
+        eq(bytes[0], 0x50); eq(bytes[1], 0x4b);
+        const recs = await OOXML.importXlsx(bytes);
+        eq(recs.length, 4);
+        ok(recs.some(r => r.fullName === "ዳዊት በቀለ" && r.midtermScore === 6));
+      });
+      await check("Real .docx OOXML Official Mark List round-trip", async () => {
+        const s = mk();
+        const bytes = OOXML.exportDocx(Core.computeStats(s, 1), s.settings);
+        eq(bytes[0], 0x50); eq(bytes[1], 0x4b);
+        const recs = await OOXML.importDocx(bytes);
+        eq(recs.length, 4);
+        ok(recs.some(r => r.fullName === "Helen Girma" && r.finalScore === 6));
+      });
+
+      const passed = items.filter(x => x.ok).length;
+      testResults = { passed, failed: items.length - passed, items };
+      render();
+      showToast(`${passed}/${items.length} tests passed!`);
     }
 
     function loadDemoData() {
       if (state.students.length > 0 && !confirm("Add sample students to empty sections?")) return;
       const samples = {
-        "6A": [["Abebe Bikila","6A-01","M",.88,.9,.85],["Almaz Ayana","6A-02","F",.95,.92,.94],["Dawit Tadesse","6A-03","M",.64,.6,.66],["Hanna Girma","6A-04","F",.76,.7,.8],["Yonas Kebede","6A-05","M",.42,.4,.45],["Meron Alemu","6A-06","F",.8,.78,.75]],
-        "6B": [["Biniam Mekonnen","6B-01","M",.72,.68,.74],["Selamawit Haile","6B-02","F",.9,.85,.92],["Robel Solomon","6B-03","M",.38,.35,.42],["Bethel Fikadu","6B-04","F",.68,.65,.7]],
-        "6C": [["Mikiyas Worku","6C-01","M",.62,.58,.65],["Rahel Getachew","6C-02","F",.82,.84,.8],["Eyob Lemma","6C-03","M",.44,.42,.46]]
+        "6A": [["Sample Student 1","12","F",.88,.9,.85,"Excellent"],["Sample Student 2","12","M",.95,.92,.94,"Top"],["Sample Student 3","11","M",.64,.6,.66,"Good"],["Sample Student 4","12","F",.76,.7,.8,"Very Good"],["Sample Student 5","12","M",.42,.4,.45,"Support"],["Sample Student 6","11","F",.8,.78,.75,"Very Good"]],
+        "6B": [["Sample Student B1","12","M",.72,.68,.74,"Good"],["Sample Student B2","12","F",.9,.85,.92,"Excellent"],["Sample Student B3","11","M",.38,.35,.42,"Support"]],
+        "6C": [["Sample Student C1","12","M",.62,.58,.65,"Good"],["Sample Student C2","12","F",.82,.84,.8,"Very Good"]]
       };
       state.sections.forEach(sec => {
         const list = samples[sec.name];
         if (!list || state.students.some(s => s.sectionId === sec.id)) return;
-        list.forEach(([name, code, gender, c, m, f]) => {
+        list.forEach(([name, age, gender, c, m, f, remark]) => {
           const sid = state.nextId++;
-          state.students.push({ id: sid, sectionId: sec.id, fullName: name, code, gender });
+          state.students.push({ id: sid, sectionId: sec.id, fullName: name, code: "", age, gender });
           state.marks[sid] = {
             ca: Math.round(state.settings.caWeight * c * 2) / 2,
             mid: Math.round(state.settings.midtermWeight * m * 2) / 2,
-            fin: Math.round(state.settings.finalWeight * f * 2) / 2
+            fin: Math.round(state.settings.finalWeight * f * 2) / 2,
+            remark,
+            caSubs: Array(CA_SUB_COUNT).fill(null)
           };
         });
       });
-      saveState(); showToast("Sample class data loaded!"); render();
+      saveState(); showToast("Sample data loaded!"); render();
     }
 
     render();
