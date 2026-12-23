@@ -1,0 +1,6 @@
+{
+  "name": "Student Assessment",
+  "description": "Offline-first Android student assessment tracker with Amharic and English support, dynamic grades and sections, configurable weights, XLSX/DOCX/CSV import and export, backup/restore, and Gemini AI class analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
