@@ -277,7 +277,7 @@
   <div id="modalRoot"></div>
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./core.js?v=2"></script>
+  <script src="./core.js?v=3"></script>
   <script src="./ooxml.js?v=2"></script>
   <script src="./ai.js?v=2"></script>
   <script>
@@ -650,6 +650,7 @@
       return `
         <div class="row">
           <input placeholder="${tr.search}" value="${esc(searchQuery)}" oninput="searchQuery=this.value;render()" />
+          <button class="btn secondary small" title="Paste roster" onclick="openBulkPasteModal()">📋</button>
           <button class="btn" onclick="openStudentModal()">+</button>
         </div>
         <div class="muted">${esc(st.sec.name)} • ${tr.maleCount}: <strong>${st.maleCount}</strong> • ${tr.femaleCount}: <strong>${st.femaleCount}</strong> • ${tr.total}: <strong>${rows.length}</strong></div>
@@ -808,6 +809,7 @@
             <input type="checkbox" style="width:20px;height:20px" ${replaceOnImport ? "checked" : ""} onchange="replaceOnImport=this.checked" />
           </div>
           <input type="file" accept=".xlsx,.docx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv" onchange="importAnyFile(this)" />
+          <button class="btn secondary btn-block" style="margin-top:8px" onclick="openBulkPasteModal()">📋 ${state.settings.lang === "am" ? "በአንድ ጊዜ Paste አድርገህ መዝግብ" : "Paste Roster & Scores (CSV / Excel)"}</button>
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:8px">
@@ -1216,44 +1218,69 @@
       if (!file) return;
       try {
         const lower = file.name.toLowerCase();
-        let records = [];
-        if (lower.endsWith(".xlsx")) {
-          const buf = await file.arrayBuffer();
-          records = await OOXML.importXlsx(buf);
-        } else if (lower.endsWith(".docx")) {
-          const buf = await file.arrayBuffer();
-          records = await OOXML.importDocx(buf);
-        } else {
-          const text = await file.text();
-          records = Core.parseCsvRecords(text);
-        }
-        if (!records.length) {
-          showToast("No student rows detected in file.");
-          input.value = "";
-          return;
-        }
-        if (replaceOnImport) {
-          state.students = state.students.filter(s => s.sectionId !== state.settings.activeSectionId);
-        }
-        records.forEach(rec => {
-          const sid = state.nextId++;
-          state.students.push({
-            id: sid, sectionId: state.settings.activeSectionId,
-            fullName: rec.fullName, code: rec.studentCode || "",
-            age: rec.age || "", gender: rec.gender || ""
-          });
-          if (rec.caScore !== null || rec.midtermScore !== null || rec.finalScore !== null || rec.remark) {
-            state.marks[sid] = {
-              ca: rec.caScore, mid: rec.midtermScore, fin: rec.finalScore,
-              remark: rec.remark || "", caSubs: rec.caSubs || Array(CA_SUB_COUNT).fill(null)
-            };
-          }
-        });
-        saveState(); showToast(`Imported ${records.length} student(s)!`); render();
+        const records = await (async () => {
+          if (lower.endsWith(".xlsx")) return await OOXML.importXlsx(await file.arrayBuffer());
+          if (lower.endsWith(".docx")) return await OOXML.importDocx(await file.arrayBuffer());
+          return Core.parseCsvRecords(await file.text());
+        })();
+        applyImportedRecords(records);
       } catch (err) {
         showToast("Import error: " + (err?.message || "Invalid file"));
       }
       input.value = "";
+    }
+
+    function applyImportedRecords(records, forceReplace) {
+      if (!records.length) {
+        showToast("No student rows detected.");
+        return;
+      }
+      if (forceReplace || replaceOnImport) {
+        state.students = state.students.filter(s => s.sectionId !== state.settings.activeSectionId);
+      }
+      records.forEach(rec => {
+        const sid = state.nextId++;
+        state.students.push({
+          id: sid, sectionId: state.settings.activeSectionId,
+          fullName: rec.fullName, code: rec.studentCode || "",
+          age: rec.age || "", gender: rec.gender || ""
+        });
+        if (rec.caScore !== null || rec.midtermScore !== null || rec.finalScore !== null || rec.remark) {
+          state.marks[sid] = {
+            ca: rec.caScore, mid: rec.midtermScore, fin: rec.finalScore,
+            remark: rec.remark || "", caSubs: rec.caSubs || Array(CA_SUB_COUNT).fill(null)
+          };
+        }
+      });
+      saveState(); showToast(`Registered ${records.length} student(s) in private browser storage!`); render();
+    }
+
+    function openBulkPasteModal() {
+      const st = Core.computeStats(state, state.settings.activeSectionId);
+      const isAm = state.settings.lang === "am";
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+          <div class="modal">
+            <h2>📋 ${isAm ? "ብዙ ተማሪዎችን በአንድ ጊዜ መዝግብ" : "Bulk Paste Roster & Marks"} (${esc(st.sec.name)})</h2>
+            <p class="muted" style="margin:0 0 8px">${isAm ? "ከExcel/WPS ወይም ከቻት ያገኙትን CSV/TSV ዝርዝር እዚህ Paste ያድርጉ (በስልክዎ ብቻ ይቀመጣል)።" : "Paste CSV or Excel/WPS rows below. Saved privately in this browser only."}</p>
+            <textarea id="bulkPasteArea" rows="9" placeholder="NO.,STUDENTS NAME,SEX,MID (10%)&#10;1,Student Name,F,8"></textarea>
+            <div class="row space-between" style="margin:10px 0">
+              <span class="muted">${t().replaceExisting}</span>
+              <input id="bulkReplaceChk" type="checkbox" style="width:20px;height:20px" ${replaceOnImport ? "checked" : ""} />
+            </div>
+            <div class="row" style="justify-content:flex-end">
+              <button class="btn secondary" onclick="closeModal()">${t().cancel}</button>
+              <button class="btn" onclick="submitBulkPaste()">${isAm ? "ሁሉንም መዝግብ" : "Register All"}</button>
+            </div>
+          </div>
+        </div>`;
+    }
+    function submitBulkPaste() {
+      const txt = document.getElementById("bulkPasteArea")?.value || "";
+      const rep = !!document.getElementById("bulkReplaceChk")?.checked;
+      const records = Core.parseCsvRecords(txt);
+      closeModal();
+      applyImportedRecords(records, rep);
     }
 
     function backupJson() {

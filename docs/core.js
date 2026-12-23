@@ -451,6 +451,8 @@
 
   function parseCsvLines(text) {
     const clean = String(text || "").replace(/^\uFEFF/, "");
+    const firstLine = clean.split(/\r?\n/, 1)[0] || "";
+    const sep = (firstLine.split("\t").length > firstLine.split(",").length) ? "\t" : ",";
     const rows = [];
     let row = [];
     let cur = "";
@@ -471,7 +473,7 @@
         }
       } else {
         if (c === "\"") inQuotes = true;
-        else if (c === ",") { row.push(cur.trim()); cur = ""; }
+        else if (c === sep) { row.push(cur.trim()); cur = ""; }
         else if (c === "\r") { /* skip */ }
         else if (c === "\n") {
           row.push(cur.trim());
